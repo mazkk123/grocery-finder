@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('gf-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('gf-'+k,JSON.stringify(v))}catch{}}};
-const gbp=n=>'£'+(Math.round(n*100)/100).toFixed(2),ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i])),inClaude=!!window.claude,LIVE='' /* web address of the GitHub Pages version, once it is up */;
+const gbp=n=>'£'+(Math.round(n*100)/100).toFixed(2),ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i])),inClaude=!!window.claude,LIVE='https://mazkk123.github.io/grocery-finder/';
 const EG={milk:1,bread:1,eggs:1,cheddar:1,bananas:1,tomatoes:1,potatoes:1,chicken:1,pasta:2,chopped:2,tea:1,looroll:1};
 const blank=()=>({list:{...EG},eg:true,own:{},seen:{},fav:[],cards:{},done:{},plans:[],hour:6,mile:25,mode:'walk',bud:'',freq:4,at:0});
 let S={...blank(),...store.get('state',{})},web=store.get('web',{}),offers=store.get('offers',[]),place=store.get('place',null),found=store.get('found',{});
