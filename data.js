@@ -1,17 +1,18 @@
 // Saved prices and shop facts. Edit this file to change them; app.js holds the logic.
-// Items: [id, name, pack, category, average price in pounds, 1 if the price is official or 0 if it is a rough guess]
-// Official prices are UK averages from the ONS for September 2026 (bananas and coffee October 2026), read through scanalytics.co.uk and scaled to the pack size.
-const ITEMS=[
-['milk','Semi-skimmed milk','4 pints','dairy',1.86,1],['butter','Butter','250 g','dairy',2.25,1],['cheddar','Cheddar','400 g','dairy',3.43,1],['eggs','Free-range eggs','12','dairy',3.95,1],['yoghurt','Yoghurt','150 g pot','dairy',.77,1],
-['bread','Sliced bread','800 g loaf','bakery',1.33,1],['wraps','Tortilla wraps','8','bakery',1.30,0],['bagels','Bagels','5','bakery',1.40,0],
-['bananas','Bananas','1 kg','veg',1.13,1],['apples','Apples','1 kg','veg',2.26,1],['oranges','Oranges','4','veg',2.08,1],['tomatoes','Tomatoes','330 g','veg',1.32,1],['potatoes','Potatoes','2 kg','veg',1.98,1],['onions','Onions','1 kg','veg',.99,0],['carrots','Carrots','1 kg','veg',.75,0],['broccoli','Broccoli','1 head','veg',.90,0],['peppers','Peppers','3','veg',1.75,0],['lettuce','Lettuce','1','veg',.85,0],['mushrooms','Mushrooms','250 g','veg',1.10,0],
-['chicken','Chicken breast fillets','600 g','meat',5.42,1],['mince','Beef mince','500 g','meat',5.44,1],['bacon','Bacon','300 g','meat',2.57,1],['sausages','Pork sausages','400 g','meat',2.78,1],['salmon','Salmon fillets','240 g','meat',5.30,1],['tofu','Tofu','280 g','meat',2.00,0],
-['pasta','Dried pasta','500 g','cupboard',.99,1],['rice','Basmati rice','750 g','cupboard',1.90,1],['beans','Baked beans','400 g tin','cupboard',.80,0],['chopped','Tinned tomatoes','400 g tin','cupboard',.65,1],['tuna','Tinned tuna','150 g tin','cupboard',1.09,1],['oil','Olive oil','750 ml','cupboard',6.65,1],['flour','Plain flour','1.5 kg','cupboard',.95,0],['sugar','White sugar','1 kg','cupboard',1.15,1],['oats','Porridge oats','1 kg','cupboard',1.35,0],['peanut','Peanut butter','340 g','cupboard',1.60,0],
-['peas','Frozen peas','900 g','frozen',1.75,0],['chips','Frozen chips','1.2 kg','frozen',2.68,1],['fishfingers','Fish fingers','300 g','frozen',3.19,1],['pizza','Pizza','450 g','frozen',3.63,1],['icecream','Vanilla ice cream','1 litre','frozen',2.20,0],
-['tea','Tea bags','240 g','drinks',2.53,1],['coffee','Instant coffee','100 g jar','drinks',3.49,1],['juice','Orange juice','1 litre','drinks',1.70,0],['oatmilk','Oat milk','1 litre','drinks',1.60,0],
-['looroll','Toilet roll','9 rolls','home',4.50,0],['washup','Washing-up liquid','500 ml','home',.95,0],['laundry','Laundry capsules','20 washes','home',4.50,0]
-].map(([id,n,pack,cat,p,ok])=>({id,n,pack,cat,p,ok}));
-const CATS={veg:'Fruit and veg',dairy:'Dairy and eggs',bakery:'Bakery',meat:'Meat and fish',cupboard:'Cupboard',frozen:'Frozen',drinks:'Drinks',home:'Household'};
+// The groceries themselves are in items.js. Official prices are UK averages from the ONS for September 2026 (bananas and coffee October 2026), read through scanalytics.co.uk and scaled to the pack size.
+const CATS={fruit:'Fruit',veg:'Vegetables and herbs',dairy:'Dairy and eggs',bakery:'Bakery',meat:'Meat',fish:'Fish and seafood',free:'Vegan and free from',cupboard:'Cupboard',breakfast:'Breakfast',snacks:'Snacks and sweets',frozen:'Frozen',drinks:'Drinks',home:'Household',care:'Toiletries',baby:'Baby and pets',other:'Added by you'};
+// Typing one of these words in the search brings up the whole category.
+const CATW={fruit:'fruit',veg:'vegetable veg veggy herb',dairy:'dairy',bakery:'bakery baked',meat:'meat',fish:'fish seafood',free:'vegan vegetarian plant dairy free',cupboard:'cupboard tin tinned',breakfast:'breakfast cereal',snacks:'snack sweet',frozen:'frozen',drinks:'drink',home:'household cleaning',care:'toiletry',baby:'baby pet',other:''};
+// Food traditions: [name, words to search by, shop names and map labels that show a shop belongs to it]
+const FOODS={
+A:['Asian','asian oriental chinese japanese korean thai vietnamese',/asia|orient|chin(a|ese)|japan|korea|seoul|tokyo|thai|viet|wing (yip|fat|hong)|loon fung|see ?woo|tian tian|wah |hong\b|chung|oseyo|h ?mart|hiyou|yip\b|tsang|blue whale|jia jia|tu qu?y|thu cuc|day in|misu|tsubaki|ejoy|annam|lee foods|panda|hoo hing|[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/i],
+F:['African and Caribbean','african caribbean jamaican nigerian ghanaian',/africa|caribb|jamaic|nigeria|ghana|west.indian|glory|aseda|exotic|banana boat|tropical/i],
+T:['Turkish and Middle Eastern','turkish middle eastern arabic lebanese iranian persian greek mediterranean',/turk|istanbul|anatol|ozmen|emin\b|baris|simge|murat|sultan|arab|leban|iran|persia|syria|kurd|greek|cypr|mediterr|middle.east|al[ -](madina|medina|baraka|amir|zahir|hayat|noor|naseem|makkah)|madina|medina|baraka|sahara|zam ?zam|black sea|halabja|zana|turkish food/i],
+I:['South Asian','indian pakistani bangladeshi sri lankan punjabi desi',/india|pakist|\bpak\b|bangl|lanka|kerala|punjab|kashmir|desi|masala|spice village|spicy|bazaa?r|khan|sweet mart|nilgiris|rajah|maqbool|malik|haji|vaigai|ellalan|patel|singh|asia food|asian supermarket|cash & carry/i],
+P:['Polish and East European','polish eastern european romanian ukrainian lithuanian',/pol(ish|ka|ita|o ?market)|roman(ia|ea)|lviv|ukrain|lithuan|baltic|euro ?(mix|international)|eastern.europe|russia|bulgar/i],
+L:['Latin American','latin american brazilian mexican colombian',/brazil|brasil|latin|mexic|mestizo|colomb|carniceria|los andes|la ruca/i],
+H:['Health food','organic wholefoods health food',/whole ?foods?|organic|health|natural|holland|better food|roots|harvest|wild oats|eco fresh/i],
+D:['Deli','deli delicatessen italian french spanish cheese',/deli\b|delicat|ital|french|spanish|cheese|fromag|fruttiv/i]};
 // How each chain's prices compare with the average of the eight that Which? tracks: its 83-item basket, November 2026.
 // lv = price level without a card, card = price level with the loyalty card, src 1 = from Which?, 0 = our rough guess.
 const W=177.7,CHAINS={
@@ -25,9 +26,9 @@ waitrose:{n:'Waitrose',lv:212.48/W,src:1,cn:'myWaitrose',buy:'https://www.waitro
 iceland:{n:'Iceland',lv:1,src:0,cn:'Bonus Card',buy:'https://www.iceland.co.uk/search?q='},
 farmfoods:{n:'Farmfoods',lv:.95,src:0},coop:{n:'Co-op',lv:1.2,src:0,cn:'Membership'},ms:{n:'M&S Food',lv:1.2,src:0},
 spar:{n:'Spar',lv:1.25,src:0},budgens:{n:'Budgens',lv:1.25,src:0}};
-const TYPES={big:'Supermarkets',budget:'Budget',local:'Independent and world food',butcher:'Butchers',greengrocer:'Greengrocers',bakery:'Bakeries'};
-const ALL=Object.keys(CATS),SELLS={big:ALL,budget:ALL,local:['veg','dairy','bakery','cupboard','drinks','home'],butcher:['meat'],greengrocer:['veg'],bakery:['bakery']};
-const NOT={butcher:['tofu','salmon'],bakery:['wraps'],local:['bagels','laundry']};
+const TYPES={big:'Supermarkets',small:'Small supermarkets',budget:'Budget',world:'World food',local:'Corner shops and independents',butcher:'Butchers',fishmonger:'Fishmongers',greengrocer:'Greengrocers',bakery:'Bakeries',deli:'Delis',health:'Health food'};
+// What a corner shop nearly always has. Other everyday groceries there are marked "may have it".
+const CORNER=new Set('milk whole-milk butter cheddar eggs yoghurt bread wholemeal-bread bread-rolls bananas apples onions potatoes tomatoes bacon cooked-ham pasta beans chopped tuna rice sugar flour vegetable-oil table-salt soup instant-noodles tomato-ketchup mayonnaise cornflakes jam crisps biscuits milk-chocolate sweets chewing-gum peanuts pizza icecream chips tea coffee juice squash cola lemonade still-water energy-drink beer cider red-wine white-wine looroll kitchen-roll washup washing-powder bin-bags batteries toothpaste shampoo paracetamol sanitary-towels nappies baby-wipes dog-food cat-food'.split(' '));
 // Discounts found on the web. until = last day, or empty when it has no end date.
 const OFFERS=[
 {c:'iceland',t:'10% off for over-60s, every Tuesday',d:'Scan a registered Bonus Card in store and show ID. Alcohol and carrier bags are left out. Food Warehouse too.',k:'who',day:2,u:'https://iceland.co.uk/bonus-card-prizes',s:'Iceland'},
@@ -36,7 +37,7 @@ const OFFERS=[
 {c:'tesco',t:'Heinz ketchup and mayonnaise, 2 for £6 or 4 for £10',d:'With a Clubcard. The listing gave no end date, so check the shelf label.',k:'deal',u:'https://www.lovemoney.com/news/47996/supermarket-bargains-deals',s:'lovemoney'},
 {c:'morrisons',t:'More Card prices',d:'Saved 55p on the same 83-item shop, so choose Morrisons for its shelf prices, not the card.',k:'card',u:'https://www.which.co.uk/news/article/cheapest-supermarket-of-the-month-ag3nQ4J0v6ht',s:'Which?'},
 {c:'lidl',t:'Lidl Plus weekly offers and points',d:'The same weekly offers for every member, and 1 point for each £1 spent.',k:'card',u:'https://www.retailgazette.co.uk/blog/2026/05/lidl-loyalty-shake-up-shopper-backlash/',s:'Retail Gazette'},
-{c:'aldi',t:'Super 6 fruit and veg',d:'Six fruit and veg at low prices, changed every two weeks. No card needed.',k:'deal',cat:'veg',u:'https://www.aldi.co.uk/super-6',s:'Aldi'},
+{c:'aldi',t:'Super 6 fruit and veg',d:'Six fruit and veg at low prices, changed every two weeks. No card needed.',k:'deal',u:'https://www.aldi.co.uk/super-6',s:'Aldi'},
 {c:'asda',t:'Asda Rewards',d:'No members-only prices. You earn Asda Pounds on chosen products, to spend later.',k:'card',u:'https://www.which.co.uk/reviews/supermarkets/article/loyalty-schemes-compared-a4ERY9a5NFJd',s:'Which?'},
 {c:'coop',t:'Member Prices',d:'Taken off at the till when you scan your membership.',k:'card',u:'https://www.coop.co.uk/in-store-services/student-discount',s:'Co-op'},
 {c:'coop',t:'10% off for students',d:'With TOTUM, or a Young Scot card in Scotland. The details we found are a few years old, so ask in store.',k:'who',u:'https://www.coop.co.uk/in-store-services/student-discount',s:'Co-op'},
