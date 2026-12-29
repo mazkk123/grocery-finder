@@ -10,7 +10,7 @@ Find groceries near you: the closest shops, what your list would cost at each, w
 - **Discounts** shows offers and loyalty schemes, each with its source.
 - **Plan** compares one shop with two against a budget, with driving costs and the value of your time.
 
-There is no build step. `items.js` holds the groceries, one a line, `data.js` the chains and offers, `logic.js` the sums, `app.js` the page, `shops.json` the saved shops.
+There is no build step. `items.js` holds the groceries, one a line, `data.js` the chains and offers, `logic.js` the sums, `app.js` the page, `shops.json` the saved shops. `python3 tools/sheets.py` packs `photos/` into one picture per category for the page.
 
 ## Put it online
 

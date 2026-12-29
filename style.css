@@ -42,4 +42,5 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(
 .foot{font-size:14px;color:var(--soft);padding-block:26px;display:grid;gap:8px;max-width:70ch}
 .find{margin-top:10px}.chips.wrap{flex-wrap:wrap;overflow:visible}.chips.wrap button{font-weight:600}.more{margin-top:18px}
 .cols>*{min-width:0}.row span{min-width:0;overflow-wrap:anywhere}.row span:last-child{flex:none;max-width:45%}
-.item .ph{background:var(--panel);width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
+.item .ph{background-color:var(--panel);width:100%;height:auto;aspect-ratio:4/3;border-radius:12px}
+.line .ph{display:grid!important;width:44px;height:44px;border-radius:8px;background-color:var(--panel)}.line .ph svg{width:22px}

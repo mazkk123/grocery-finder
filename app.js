@@ -16,7 +16,8 @@ const hrsT=(s,long)=>{const h=hrs(s);if(!h)return long?'Hours not recorded':'';i
 const far=m=>{const mi=m/1609.34;return mi<.19?Math.round(m/10)*10+' m':mi.toFixed(1)+' miles'};
 const pic=s=>CHAINS[s.b]&&s.b!=='spar'?'s-'+s.b:{butcher:'s-butcher',greengrocer:'s-greengrocer',bakery:'s-bakery',fishmonger:'s-fishmonger',deli:'s-deli',world:s.foods.includes('A')?'s-world':'',health:'s-health'}[s.kind]||'';
 const BAG='<span class="ph"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10V7a3 3 0 0 1 6 0v3"/></svg></span>';
-const img=(f,alt)=>f&&!/^i-x-/.test(f)?`<img src="img/${f}.jpg" alt="${E(alt)}" loading="lazy">`:BAG,shopPic=s=>img(pic(s),CHAINS[s.b]?`A ${CHAINS[s.b].n} shop`:`${TYPES[s.kind]}, in general`);
+const SHEET={};for(const[c,l]of Object.entries(PHOTOS)){const a=l.split(' '),rows=Math.ceil(a.length/6);a.forEach((id,n)=>SHEET['i-'+id]=`background-image:url(img/p-${c}.jpg);background-size:600% ${rows*100}%;background-position:${n%6*20}% ${rows>1?Math.floor(n/6)/(rows-1)*100:0}%`)}
+const img=(f,alt)=>SHEET[f]?`<span class="ph sheet" role="img" aria-label="${E(alt)}" style="${SHEET[f]}"></span>`:f&&!/^i-/.test(f)?`<img src="img/${f}.jpg" alt="${E(alt)}" loading="lazy">`:BAG,shopPic=s=>img(pic(s),CHAINS[s.b]?`A ${CHAINS[s.b].n} shop`:`${TYPES[s.kind]}, in general`);
 // A photo that is missing or fails to load becomes the plain bag drawing.
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&/\/img\//.test(t.src))t.outerHTML=BAG},true);
 const HOW={own:'you saw this',web:'found by Claude',est:'estimate',guess:'rough guess',none:'add a price'};
