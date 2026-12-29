@@ -52,7 +52,7 @@ Ginger|150 g|.65|0|0|root spice
 Carrots|1 kg|.89|1|0||carrots
 Parsnips|500 g|.80|0|1|roast root
 Swede|1|.90|0|1|turnip root
-Beetroot|500 g|1.20|0|1|salad root
+Beetroot|500 g|.80|0|1|salad root
 Celery|1|.80|0|0|salad
 Broccoli|1 head|.90|0|0||broccoli
 Cauliflower|1|1.40|1|0|
@@ -129,7 +129,7 @@ Natural yoghurt|500 g|1.10|0|0|yogurt plain
 Single cream|300 ml|1.71|1|0|pouring
 Double cream|300 ml|1.90|0|0|whipping
 Crème fraîche|300 ml|1.50|0|0|sour cream
-Soured cream|300 ml|1.30|0|0|sour
+Soured cream|300 ml|1.05|0|0|sour
 Free-range eggs|12|3.95|1|0||eggs
 Fresh custard|500 g|1.50|0|1|dessert
 == bakery
@@ -195,7 +195,7 @@ Chorizo|225 g|2.80|0|0D|spanish sausage
 Prosciutto|80 g|2.60|0|1D|parma ham italian
 Kielbasa|400 g|4.50|0|1P|polish sausage smoked
 Sucuk|250 g|4.50|0|2T|turkish sausage halal
-Black pudding|230 g|1.70|0|1|
+Black pudding|230 g|1.30|0|1|
 Liver|300 g|1.40|0|1|lamb chicken offal halal
 == fish
 Salmon fillets|240 g|5.30|1|0||salmon
@@ -247,7 +247,7 @@ Couscous|500 g|1.20|0|0T|
 Bulgur wheat|500 g|1.40|0|1T|
 Quinoa|300 g|2.00|0|1H|
 Red lentils|500 g|1.30|0|0TI|pulses dal
-Chickpeas|400 g tin|.65|0|0TI|pulses garbanzo
+Chickpeas|400 g tin|.50|0|0TI|pulses garbanzo
 Kidney beans|400 g tin|.60|0|0FL|pulses
 Black beans|400 g tin|.75|0|1L|pulses
 Butter beans|400 g tin|.75|0|0|pulses lima
@@ -263,7 +263,7 @@ Coconut milk|400 ml tin|1.10|0|0AFI|tinned curry
 Tinned peaches|400 g tin|1.00|0|0|fruit
 Plain flour|1.5 kg|.95|0|0|baking|flour
 Self-raising flour|1.5 kg|.95|0|0|baking
-Bread flour|1.5 kg|1.60|0|0|baking strong
+Bread flour|1.5 kg|1.35|0|0|baking strong
 Chapati flour|1.5 kg|2.20|0|1I|atta
 Cornflour|250 g|1.10|0|0|starch
 White sugar|1 kg|1.15|1|0|granulated caster|sugar
@@ -290,7 +290,7 @@ Paprika|45 g|1.00|0|0T|spice smoked
 Cinnamon|40 g|1.10|0|0|spice
 Mixed herbs|15 g|.90|0|0|dried oregano
 Tomato ketchup|460 g|1.60|0|0|sauce heinz
-Mayonnaise|400 g|1.90|0|0|sauce hellmanns
+Mayonnaise|400 g|1.30|0|0|sauce hellmanns
 Mustard|185 g|1.00|0|0|sauce dijon english
 Brown sauce|450 g|1.90|0|0|hp
 Soy sauce|150 ml|1.20|0|0A|dark light
@@ -319,11 +319,11 @@ Vine leaves|400 g|3.00|0|2T|dolma stuffed
 Pierogi|400 g|3.00|0|2P|dumplings polish
 Tortilla chips and salsa|1|2.60|0|0L|nachos dip
 == breakfast
-Porridge oats|1 kg|1.35|0|0|oatmeal rolled|oats
+Porridge oats|1 kg|1.10|0|0|oatmeal rolled|oats
 Cornflakes|500 g|2.20|1|0|cereal
 Wheat biscuits|24|2.40|0|0|weetabix cereal
-Granola|500 g|2.80|0|0H|cereal
-Muesli|750 g|2.40|0|0H|cereal
+Granola|500 g|2.00|0|0H|cereal
+Muesli|750 g|1.90|0|0H|cereal
 Sugary cereal|500 g|2.44|1|0|frosted chocolate kids
 Peanut butter|340 g|1.60|0|0|spread|peanut
 Jam|400 g|1.64|1|0|strawberry raspberry conserve
@@ -335,7 +335,7 @@ Maple syrup|250 ml|3.80|0|1|
 Pancakes|6|1.10|0|0|scotch
 == snacks
 Crisps|150 g|1.84|1|0|potato multipack walkers
-Tortilla chips|200 g|1.20|0|0L|nachos doritos
+Tortilla chips|200 g|.90|0|0L|nachos doritos
 Popcorn|100 g|1.20|0|0|
 Mixed nuts|200 g|2.60|0|0H|cashews almonds
 Almonds|200 g|2.40|0|0HT|nuts
@@ -391,7 +391,7 @@ Orange juice|1 litre|1.70|0|0|smooth|juice
 Apple juice|1 litre|1.40|0|0|
 Smoothie|750 ml|3.00|0|1|innocent fruit
 Squash|1 litre|1.50|0|0|cordial robinsons dilute
-Cola|2 litres|1.90|0|0|coke pepsi fizzy
+Cola|2 litres|1.40|0|0|coke pepsi fizzy
 Lemonade|2 litres|.80|0|0|fizzy sprite
 Tonic water|1 litre|1.10|0|0|mixer
 Still water|6 x 500 ml|1.60|0|0|bottled mineral
