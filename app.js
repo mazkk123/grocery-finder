@@ -241,8 +241,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a,s
  else if(d.check)askPrices(d.check);else if(b.id==='ofind')askOffers();else if(b.id==='more'){shown+=20;draw()}
  else if(d.keep){S.plans=[{...drawPlan.now,at:Date.now()},...S.plans].slice(0,12);touch()}else if(d.unplan){S.plans.splice(+d.unplan,1);touch()}});
 $('where').addEventListener('submit',e=>{e.preventDefault();$('place').blur();goPlace($('place').value)});$('place').addEventListener('focus',e=>e.target.select());
-$('ladd').addEventListener('input',hits);$('lform').addEventListener('submit',e=>{e.preventDefault();$('lhit').querySelector('button')?.click()});document.addEventListener('change',e=>{if(e.target.id==='lshop'){lshop=e.target.value;drawList();$('lshop').focus({preventScroll:true})}});
-$('iq').addEventListener('input',()=>{ishown=40;drawItems()});$('q').addEventListener('input',()=>{shown=20;drawShops()});
+// The search boxes stay in view while scrolling, so typing brings the results back into view too.
+const toTop=i=>{const y=$(i).getBoundingClientRect().top;if(y<0)scrollBy(0,y-8)};
+$('ladd').addEventListener('input',()=>{hits();toTop('v-list')});$('lform').addEventListener('submit',e=>{e.preventDefault();$('lhit').querySelector('button')?.click()});document.addEventListener('change',e=>{if(e.target.id==='lshop'){lshop=e.target.value;drawList();$('lshop').focus({preventScroll:true})}});
+$('iq').addEventListener('input',()=>{ishown=40;drawItems();toTop('v-items')});$('q').addEventListener('input',()=>{shown=20;drawShops();toTop('v-shops')});
 for(const i of['far','opn','max','miss'])$(i).addEventListener('input',()=>{F[i]=$(i).value;store.set('filters',F);drawShops()});
 for(const i of['bud','freq','hour','mile'])$(i).addEventListener('input',()=>{S[i]=$(i).value;save();drawPlan()});
 const route=()=>{const h=location.hash.slice(1);tab=ICON[h]?h:'shops';up=false;draw();if(!route.first)scrollTo(0,0);route.first=0};addEventListener('hashchange',route);
