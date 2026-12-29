@@ -20,6 +20,7 @@ The website uses your phone's location and looks up shops anywhere through OpenS
 
 - Item prices: Office for National Statistics averages for September 2026, read through [Scanalytics](https://www.scanalytics.co.uk/cost-of-living/food-prices/). Items with a `0` in `data.js` are rough guesses.
 - Chain price levels: [Which?](https://www.which.co.uk/news/article/cheapest-supermarket-of-the-month-ag3nQ4J0v6ht), 83-item basket, November 2026. Chains with `src:0` are rough guesses.
+- Logged prices: real prices shoppers recorded in 2026, from [Open Prices](https://prices.openfoodfacts.org) by Open Food Facts, ODbL. The website also loads each shop's own.
 - No supermarket publishes live shelf stock. "Usually sells" goes by the kind of shop.
 
 Shops © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Photo credits are in `img/credits.json`.
