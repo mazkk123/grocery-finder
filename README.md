@@ -2,13 +2,13 @@
 
 Find groceries near you: the closest shops, what your list would cost at each, what they usually sell, discounts, and a plan that weighs price against distance.
 
-- **Shops** ranks shops by a priority (best overall, cheapest, nearest, most of my list, open now), as a list, a map or best picks. Search by shop, grocery, type or food tradition (try `okra`, `halal` or `Polish`). Filters cover travel time, opening, kind of shop, what it specialises in, categories, chain, cost and stock.
+- **Shops** sorts shops by best value, cheapest, nearest or which sells the most, as a list or a map. Search by shop, grocery, type or food tradition (try `okra`, `halal` or `Polish`). Quick filters cover the common choices and Filters holds the rest. Branches of one chain are grouped.
 - **Map** finds any UK postcode or town. Tap it for the postcode there, move it and choose Search this area, or use the target button to follow your position as you move (website only). The website shows real streets. The Claude version shows the coast, towns and postcode districts.
-- **Groceries** has more than 400 items in 15 categories, with the cheapest and nearest shop for each. Search understands other names (cilantro, eggplant), types (berries, cheese, fizzy drink) and small typos. Chips narrow it to vegan, halal, Asian, African and Caribbean, Turkish, South Asian, Polish, Latin American, health food or deli. Anything missing can be added to your list by name.
+- **Browse** is the home page: picture tiles for more than 400 groceries in 15 categories, with the cheapest and nearest shop for each. Search understands other names (cilantro, eggplant), types (berries, cheese, fizzy drink) and small typos. Chips narrow it to vegan, halal, Asian, African and Caribbean, Turkish, South Asian, Polish, Latin American, health food or deli. Anything missing can be added to your list by name. A running total stays in view.
 - **What a shop sells** goes by its kind, its name and its map labels. A halal butcher shows no pork, a Caribbean greengrocer shows yam and plantain. "Usually" means nearly every shop like it does, "may have it" means some do.
 - **My list** keeps quantities and what you have already picked up.
 - **Discounts** shows offers and loyalty schemes, each with its source.
-- **Plan** compares one shop with two against a budget, with driving costs and the value of your time.
+- **My list** shows where to buy it (best value, cheapest, nearest, or two shops together), checks it against a budget with driving costs and the value of your time, and has a tick-off view for the shop.
 
 There is no build step. `items.js` holds the groceries, one a line, `data.js` the chains and offers, `logic.js` the sums, `app.js` the page, `shops.json` the saved shops. `python3 tools/sheets.py` packs `photos/` into one picture per category for the page.
 
