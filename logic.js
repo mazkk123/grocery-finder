@@ -1,13 +1,16 @@
 // Pure sums, with no page or network: tested by tests/logic.js
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'');
-const PORK=/\b(pork|bacon|ham|gammon|sausage rolls|chorizo|prosciutto|salami|kielbasa|black pudding)\b/i,BOOZE=/^(beer|cider|red-wine|white-wine)$/;
+const PORK=/\b(pork|bacon|ham|gammon|sausage rolls|chorizo|prosciutto|salami|kielbasa|black pudding)\b/i,BOOZE=/^(beer|cider|red-wine|white-wine|rose-wine|prosecco|champagne|stout|vodka|gin|whisky|rum|brandy|sake|soju|baijiu|shaoxing-wine)$/;
 const ITEMS=(()=>{let cat='';const l=[];for(const x of CATALOG.split('\n')){if(!x||x[0]==='#')continue;if(x[0]==='='){cat=x.slice(3);continue}const[n,pack,p,ok,w,alt,id]=x.split('|');l.push({id:id||plain(n).replace(/[^a-z0-9]+/g,'-'),n,pack,cat,p:+p,ok:+ok,t:+w[0],to:w.slice(1),alt,pork:PORK.test(n)&&!/chicken sausages/i.test(n)||n==='Pork sausages',booze:BOOZE.test(id||plain(n).replace(/[^a-z0-9]+/g,'-'))})}return l})();
 const BRAND=[['aldi','aldi'],['lidl','lidl'],['asda','asda'],['tesco','tesco'],['sainsbury','sainsburys'],['morrisons','morrisons'],['waitrose','waitrose'],['little waitrose','waitrose'],['cooperative food','coop'],['luu co-op','coop'],['m&s','ms'],['marks','ms'],['co-op','coop'],['coop','coop'],['the co-op','coop'],['iceland','iceland'],['the food warehouse','iceland'],['food warehouse','iceland'],['spar','spar'],['farmfoods','farmfoods'],['budgens','budgens']];
 const brandOf=n=>(BRAND.find(([s])=>{const l=n.toLowerCase();return l===s||l.startsWith(s)&&!/[a-z]/.test(l[s.length]||'')||s==='sainsbury'&&l.startsWith(s)})||[])[1]||'';
 // Letters of the food traditions a shop belongs to, plus 'h' for halal, read from its name and its map labels.
-const foodsOf=(n,tag='')=>{const t=n+' '+tag;let l=Object.keys(FOODS).filter(k=>FOODS[k][2].test(t)).join('');if(/hall?al|islam|makkah|madina|tariq|zam ?zam/i.test(t))l+='h';return l};
+const foodsOf=(n,tag='')=>{const t=n+' '+tag;let l=Object.keys(FOODS).filter(k=>FOODS[k][2].test(t)).join('');if(/hall?al|islam|makkah|madina|tariq|zam ?zam/i.test(t))l+='h';for(const k of fromOf(n,tag))if(!l.includes(FROM[k][0]))l=FROM[k][0]+l;return l};
+// A name in Chinese characters with no Japanese or Korean letters counts as Chinese.
+const fromOf=(n,tag='')=>{const t=n+' '+tag,l=Object.keys(FROM).filter(k=>FROM[k][1].test(t));if(/[\u4e00-\u9fff]/.test(n)&&!l.length)l.push('Chinese');return l};
+const sellsBooze=s=>s.kind==='off'||s.kind==='local'&&!s.foods.includes('h')&&/off.?li[cs]en|\bwines?\b|liquor|booze|\bbeers?\b|spirits|alcohol|\bcellar/i.test(s.n);
 const SMALL=/express|local|little|simply|to go|petrol|filling|daily|metro/i;
-const kindOf=(b,shop,n='',foods='')=>{if(['aldi','lidl','iceland','farmfoods'].includes(b)||/^(heron|b&m)/i.test(n))return'budget';if(b)return['coop','spar','budgens'].includes(b)||SMALL.test(n)?'small':'big';if(['butcher','fishmonger','greengrocer','bakery','deli'].includes(shop))return shop;if(shop==='health'||/whole ?foods? market|^amazon fresh/i.test(n))return/whole ?foods? market/i.test(n)?'big':shop==='health'?'health':'big';return/[AFTIPL]/.test(foods)||foods.includes('h')||/international|continental|world|food centre/i.test(n)?'world':foods.includes('H')?'health':'local'};
+const kindOf=(b,shop,n='',foods='')=>{if(['aldi','lidl','iceland','farmfoods'].includes(b)||/^(heron|b&m)/i.test(n))return'budget';if(b)return['coop','spar','budgens'].includes(b)||SMALL.test(n)?'small':'big';if(['butcher','fishmonger','greengrocer','bakery','deli','off'].includes(shop))return shop;if(shop==='health'||/whole ?foods? market|^amazon fresh/i.test(n))return/whole ?foods? market/i.test(n)?'big':shop==='health'?'health':'big';return/[AFTIPL]/.test(foods)||foods.includes('h')||/international|continental|world|food centre/i.test(n)?'world':foods.includes('H')?'health':'local'};
 const metres=(a,b)=>{const r=Math.PI/180,x=(b.lo-a.lo)*r*Math.cos((a.la+b.la)/2*r),y=(b.la-a.la)*r;return Math.hypot(x,y)*6371000};
 // Streets are longer than a straight line, so distances are stretched before they are timed.
 const MODES={walk:{n:'Walk',v:'walk',k:1.3,s:80,w:0},cycle:{n:'Cycle',v:'cycle',k:1.3,s:240,w:2},drive:{n:'Drive',v:'drive',k:1.4,s:420,w:4}};
@@ -36,9 +39,10 @@ function stocks(s,i){const f=s.foods||'',mine=[...i.to].some(k=>f.includes(k)),t
  if(k==='greengrocer')return['fruit','veg'].includes(c)?!t||mine||t<2&&!i.to?'yes':'may':i.id==='eggs'||mine&&c==='cupboard'?'may':'no';
  if(k==='bakery')return c!=='bakery'?'no':mine?'yes':i.to.replace(/[DL]/g,'')||/Bagels|Crumpets|muffins|Hot dog|Burger|Tortilla|Sliced|Pitta|Naan/.test(i.n)?'may':'yes';
  if(k==='deli')return i.to.includes('D')||mine?'yes':c==='bakery'&&!t&&!i.to||['Olives','Pesto','Balsamic vinegar'].includes(i.n)?'may':'no';
+ if(k==='off')return i.booze?t<2||mine?'yes':'may':/^(cola|lemonade|still-water|energy-drink|tonic-water|crisps|peanuts|milk-chocolate|chewing-gum|sweets)$/.test(i.id)?'yes':['drinks','snacks'].includes(c)&&CORNER.has(i.id)?'may':'no';
  if(k==='health')return i.to.includes('H')||c==='free'&&t<2?'yes':['cupboard','breakfast','snacks'].includes(c)&&!t||/eggs|milk|soap/i.test(i.id)?'may':'no';
  if(k==='world'){if(mine)return'yes';if(t)return i.to&&!/[AFTIPL]/.test(f)||f.includes('h')&&c==='meat'&&i.to?'may':'no';if(i.booze)return'may';if(f==='A')return/^(onions|garlic|ginger|spring-onions|chillies|carrots|potatoes|peppers|mushrooms|cucumber|aubergine|fresh-coriander|broccoli|table-salt|sugar|vegetable-oil)$/.test(i.id)?'yes':['fruit','veg','cupboard','drinks','snacks','home'].includes(c)?'may':'no';if(c==='veg'||c==='fruit'||c==='cupboard'&&CORNER.has(i.id))return'yes';return['fruit','cupboard','drinks','snacks','home'].includes(c)?'may':f.includes('h')&&c==='meat'?'may':CORNER.has(i.id)&&!i.pork?'may':'no'}
- return CORNER.has(i.id)?'yes':t?'no':'may'}
+ if(i.booze&&!t&&sellsBooze(s))return'yes';return CORNER.has(i.id)?'yes':t?'no':'may'}
 const sells=(s,i,seen={},now=Date.now())=>{const r=seen[s.id+'|'+i.id];return r&&now-r.at<2*864e5?r.v==='in'?'seen':'out':stocks(s,i)};
 const has=k=>k!=='no'&&k!=='out';
 // ---------- search: every word typed must match the name, another name for it, its category or its food tradition ----------
@@ -49,6 +53,48 @@ function rank(i,qs,loose){const n=i._n??=words(i.n).map(stem),alt=i._a??=words(i
  if(qs.length===1&&CATW[i.cat].split(' ').includes(qs[0]))return 0;
  let r=0;for(const q of qs){const hit=l=>l.some(w=>w===q||q.length>1&&w.startsWith(q)||loose&&q.length>4&&near1(w,q));if(hit(n)){const e=n[n.length-1].startsWith(q);r=Math.max(r,n.join(' ')===qs.join(' ')?0:e||n[0].startsWith(q)?1:3)}else if(hit(alt))r=Math.max(r,4);else if(hit(c))r=Math.max(r,5);else return 9}return r}
 function findItems(q,all=ITEMS,strong){let qs=words(q);const k=qs.filter(w=>!STOP.has(w));qs=(k.length?k:qs).map(stem);if(!qs.length||qs.join('').length<2)return[];for(const loose of[0,1]){const l=all.map((i,x)=>[rank(i,qs,loose),x,i]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[2].t-b[2].t||a[1]-b[1]);if(l.length)return strong?l.filter(x=>x[0]<=Math.max(1,l[0][0])).map(x=>x[2]):l.map(x=>x[2])}return[]}
+// ---------- reading a pasted list: one grocery a line, or split by commas, with amounts in most of the ways people write them ----------
+const NUM={a:1,an:1,one:1,two:2,couple:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,dozen:12},UNIT={kg:['g',1000],kgs:['g',1000],kilo:['g',1000],kilos:['g',1000],g:['g',1],gr:['g',1],gram:['g',1],grams:['g',1],lb:['g',454],lbs:['g',454],oz:['g',28.35],l:['ml',1000],lt:['ml',1000],ltr:['ml',1000],ltrs:['ml',1000],litre:['ml',1000],litres:['ml',1000],liter:['ml',1000],liters:['ml',1000],ml:['ml',1],cl:['ml',10],pint:['ml',568],pints:['ml',568],pt:['ml',568]};
+const SIZE=new RegExp('(?<![a-z\\d])(?:(\\d+)\\s*[x×]\\s*)?(\\d+(?:[.,]\\d+)?|half a|half|a)\\s*('+Object.keys(UNIT).sort((a,b)=>b.length-a.length).join('|')+')\\b\\.?','i');
+const sizeOf=s=>{const m=s.match(SIZE);if(!m)return null;const[d,k]=UNIT[m[3].toLowerCase()],n=/half/i.test(m[2])?.5:/^a$/i.test(m[2])?1:+m[2].replace(',','.');return{d,v:(+m[1]||1)*n*k,at:m[0]}};
+const PACKS='packs?|packets?|pkts?|pks?|tins?|cans?|bags?|boxe?s?|bottles?|jars?|loaf|loaves|tubs?|cartons?|bunch(?:es)?|rolls?|punnets?|sachets?|multipacks?|crates?|blocks?|heads?|bulbs?|slices?|tubes?|pots?|trays?';
+// Words that describe a grocery without changing which one it is.
+const FILL=new Set('some few more any extra organic large small big medium little ripe free range own brand value good nice cheap please plus size sized british uk new packet pack bit bits lots need get buy fresh the of and or for if on offer'.split(' '));
+// Plain words that could mean several groceries: the one most people mean.
+const USUAL={cheese:'cheddar',pepper:'black-pepper',loaf:'bread',cream:'double-cream',chilli:'chillies',salad:'salad-leaves',cereal:'cornflakes','7up':'lemonade','minced beef':'mince',water:'still-water',wine:'red-wine',fish:'cod-fillets',meat:'mince',rolls:'bread-rolls',toilet:'looroll','toilet paper':'looroll','toilet roll':'looroll','toilet rolls':'looroll',tissue:'tissues',mince:'mince','beef mince':'mince','washing up liquid':'washup',fairy:'washup',oil:'vegetable-oil',noodles:'instant-noodles',coke:'cola',pop:'cola','baked beans':'beans',spirits:'vodka',chocolate:'milk-chocolate',salt:'table-salt',flour:'flour',lager:'beer',ham:'cooked-ham',mushroom:'mushrooms',whiskey:'whisky',bleach:'bleach','soya sauce':'soy-sauce','spring onion':'spring-onions'};
+function matchItem(t,all=ITEMS){const zh=ZH[t.replace(/\s/g,'')];if(zh&&all.some(i=>i.id===zh))return{l:[all.find(i=>i.id===zh)],sure:1};const w=words(t),keep=w.filter(x=>!FILL.has(x)),q=(keep.length?keep:w).join(' ');if(!q)return{l:[],sure:0};
+ const by=x=>all.find(i=>i.id===x),add=(a,l)=>a?[a,...l.filter(i=>i!==a)]:l;let l=findItems(q,all),hit=all.find(i=>[q,w.join(' ')].includes(words(i.n).join(' ')))||by(USUAL[q])||by(q.replace(/ /g,'-'));
+ if(hit)return{l:add(hit,l).slice(0,8),sure:1};if(l.length)return{l:l.slice(0,8),sure:l.length>3&&Object.values(CATW).some(c=>c.split(' ').includes(q))?0:rank(l[0],words(q).filter(x=>!STOP.has(x)).map(stem),0)<5?1:0};
+ // Brand names and other unknown words: drop them, from the front first.
+ const a=q.split(' ');for(let n=a.length-1;n>0;n--)for(let s=a.length-n;s>=0;s--){const p=a.slice(s,s+n).join(' ');if(p.length<3)continue;const u=by(USUAL[p]),vague=s+n<a.length&&!/^\d/.test(a[a.length-1])||n===1&&/^(sauce|mix|powder|paste|juice|drink|spread|leave|food|snack|frozen|dried|fresh|free|white|red|green|black|brown|hot|sweet|baby|tinned|dish)s?$/.test(p);l=findItems(p,all).filter(i=>u||rank(i,words(p).filter(x=>!STOP.has(x)).map(stem),0)<5);if(u||l.length)return{l:add(u,l).slice(0,8),sure:0,vague}}
+ return{l:[],sure:0}}
+function readLine(raw,all){let s=raw.normalize('NFKC').replace(/\u200b|\ufe0f/g,'').trim();const box=s.match(/^(?:[-*•]\s*)?(\[[ xX✓✔]?\]|[☐☑☒✅✓✔□■])\s*/),off=!!box&&/[xX✓✔☑☒✅]/.test(box[1]);if(box)s=s.slice(box[0].length);
+ s=s.replace(/^(?:[-–—*•·◦‣▪●○]+\s*|\d{1,2}[.)]\s+)+/,'').replace(/[£$€]\s*\d+(?:[.,]\d+)?|\b\d+p\b/gi,' ').replace(/\bsize\s*\d+\+?/gi,' ');
+ let n=0,x=0,m;const put=(v,sure)=>{n=v;x=sure};
+ // 'milk (4 pints)' describes the pack, but 'milk (x2)' and 'milk (2)' are amounts
+ s=s.replace(/[([]([^)\]]*)[)\]]/g,(_,t)=>/^\s*(?:[x×]\s*\d+|\d+\s*[x×]?)\s*$/i.test(t)?' x'+t.match(/\d+/)[0]+' ':' ');
+ let z=sizeOf(s);if(z)s=s.replace(z.at,' ');s=s.trim();
+ if(m=s.match(/^(\d{1,3})\s*[x×*]\s*(?=\D)/i)||s.match(/^[x×]\s*(\d{1,3})\b/i)){put(+m[1],1);s=s.slice(m[0].length)}
+ else if(m=s.match(/\s*(?:\b[x×]\s*(\d{1,3})|\b(\d{1,3})\s*[x×])\s*$/i)){put(+(m[1]||m[2]),1);s=s.slice(0,m.index)}
+ else if(m=s.match(/^(?:half a dozen|half dozen)\s+/i)){put(6,0);s=s.slice(m[0].length)}
+ else if(m=s.match(/[\s-]*\b(\d{1,2})[\s-]*(?:pack|pk)\b/i)){put(+m[1],2);s=s.replace(m[0],' ')}
+ else if((m=s.match(/^(?:a\s+)?(\d{1,3}|[a-z]+)\s+(?=\S)/i))&&(+m[1]||Object.hasOwn(NUM,m[1].toLowerCase()))){put(+m[1]||NUM[m[1].toLowerCase()],0);s=s.slice(m[0].length)}
+ else if(m=s.match(/[\s:,-]+(\d{1,3})$/)){put(+m[1],0);s=s.slice(0,m.index)}
+ if(m=s.match(new RegExp('^\\s*('+PACKS+')\\s+(?:of\\s+)?(?=\\S)','i'))){x=/^(tin|can|bottle|roll)/i.test(m[1])?3:1;s=s.slice(m[0].length)}else if(n&&(m=s.match(new RegExp('\\s+('+PACKS+')$','i')))&&!findItems(s,all).length){x=1;s=s.slice(0,m.index)}
+ if(!n&&(m=s.match(/^(\d{1,3})\s+(?=\p{L})/u))){n=+m[1];x=0;s=s.slice(m[0].length)}
+ s=s.replace(/^of\s+/i,'').replace(/[\s,.:;–—-]+$/,'').replace(/\s+/g,' ').trim();if(!/[\p{L}]/u.test(s))return null;
+ const{l,sure,vague}=matchItem(s,all),i=vague?undefined:l[0];return{pick:i?.id||'',raw:raw.trim().slice(0,80),n:s.slice(0,40),l,sure,off,z,c:n,x,q:packs(i,n,x,z)}}
+// How many packs the note asks for: '6 eggs' is one box, '2 kg potatoes' one bag, '3 tins of tuna' three tins.
+function packs(i,n,x,z){const lim=v=>Math.min(99,Math.max(1,Math.ceil(v-.05)));if(!i)return lim(n||1);const p=sizeOf(i.pack||'');if(z&&p&&p.d===z.d)return lim((n||1)*z.v/p.v);if(!n)return 1;const box=+(i.pack||'').match(/^(\d+)\s*(?:x|tins|cans|rolls|bags)\b/)?.[1]||0;if(x===3&&box>1)return lim(n/box);if(x===2)return lim(n/(parseInt(i.pack)>1&&!p?parseInt(i.pack):box||n));if(x)return lim(n);const each=/^\d+\b(?!\s*(?:x|k?g|m?l|cl|litres?|pints?|tins?|cans?)\b)/.test(i.pack||'')?parseInt(i.pack):0;if(each>1)return lim(n/each);return p?.d==='g'&&['fruit','veg'].includes(i.cat)?lim(n/6):lim(n)}
+const HEADS=new Set(['shopping list','grocery list','groceries','shopping','list','my list','to buy','food shop','weekly shop','note','notes']);
+function readList(text,all=ITEMS){const out=[],heads=new Set([...Object.values(CATS).map(c=>plain(c)),...HEADS]);
+ for(const row of String(text||'').slice(0,2e4).split(/[\r\n;]+/)){if(!row.trim()||/:\s*$/.test(row)||heads.has(plain(row).replace(/^[^a-z]+|[^a-z]+$/g,'')))continue;
+  for(let part of row.replace(/^[^:,]{0,20}(?:list|buy|shop|need):\s*/i,'').split(/,(?!\d)(?![^(]*\))|、|，/)){if(!part.trim())continue;const one=readLine(part,all);if(!one)continue;
+   // 'eggs and bacon' is two groceries, 'salt and vinegar crisps' is one
+   const two=/\s(?:and|&|\+)\s/i.test(part)&&(!one.sure||one.l.length&&rank(one.l[0],words(one.n).filter(w=>!STOP.has(w)).map(stem),0)>4)?part.split(/\s(?:and|&|\+)\s/i).map(p=>readLine(p,all)):[];
+   if(two.length>1&&two.every(t=>t?.sure))out.push(...two.map(t=>({...t,off:one.off})));else out.push(one)}
+  if(out.length>=150)break}
+ return out.slice(0,150)}
 // Price of one item at one shop: a price typed by the person wins, then one Claude found, then an estimate.
 const priceAt=(s,i,o)=>{const own=o.own[s.id+'|'+i.id];if(own)return{p:own.p,how:'own',at:own.at};if(!i.p)return{p:0,how:'none'};const w=o.web[s.b+'|'+i.id];if(w&&(o.now||Date.now())-w.at<14*864e5)return{p:w.p,how:'web',at:w.at,u:w.u,n:w.n};const c=CHAINS[s.b],lv=c?(o.cards[s.b]&&c.card||c.lv):({butcher:1.1,fishmonger:1.15,greengrocer:.95,bakery:1.3,deli:1.4,health:1.3,world:1,budget:.95}[s.kind]||1.2);return{p:Math.round(i.p*lv*100)/100,how:c?.src&&i.ok?'est':'guess'}};
 // Reads a typed amount: £20, 1.50, 1,50 and 1,000 all work. Anything else is 0.
@@ -63,4 +109,4 @@ function split(L,o){let best=null;const c=[...new Set([...L.slice().sort(ORDER.b
  for(let x=0;x<c.length;x++)for(let y=x+1;y<c.length;y++){const a=c[x],b=c[y],m=trip(a,b,o.mode),A=[],B=[];let paid=0,gap=0,miss=[];
   for(const[id,q]of Object.entries(o.list)){const i=o.item(id);if(!i)continue;const ka=sells(a,i,o.seen,o.now),kb=sells(b,i,o.seen,o.now),pa=has(ka)?priceAt(a,i,o).p+(ka==='may'?.3:0):1/0,pb=has(kb)?priceAt(b,i,o).p+(kb==='may'?.3:0):1/0;if(pa===1/0&&pb===1/0){miss.push(i);gap+=i.p*1.15*q;continue}(pa<=pb?A:B).push(i);paid+=Math.min(pa,pb)*q}
   if(!A.length||!B.length)continue;const min=a.t.min+b.t.min+m.min,go=travel(a.t.m+b.t.m+m.m,o),val=paid+gap+go+min/60*o.hour+miss.length*.4;if(!best||val<best.val)best={a,b,A,B,paid,gap,go,min,miss,all:paid+gap+go,val}}return best}
-if(typeof module!=='undefined')module.exports={money,foodsOf,stocks,findItems,has,ITEMS,brandOf,kindOf,metres,trip,openAt,sells,priceAt,basket,score,split,ORDER,MODES};
+if(typeof module!=='undefined')module.exports={readList,packs,fromOf,sellsBooze,money,foodsOf,stocks,findItems,has,ITEMS,brandOf,kindOf,metres,trip,openAt,sells,priceAt,basket,score,split,ORDER,MODES};

@@ -82,6 +82,8 @@ Asparagus|220 g|2.20|0|1|
 Sweetcorn|2 cobs|1.40|0|1|corn on the cob
 Pak choi|250 g|1.20|0|1A|bok choy greens
 Chinese leaf|1|1.40|0|1A|napa cabbage
+Bean sprouts|300 g|1.00|0|1A|chinese stir fry beansprouts
+Enoki mushrooms|100 g|1.20|0|2A|chinese japanese
 Fennel|1|1.00|0|1|
 Okra|200 g|1.60|0|1AFTI|ladies fingers bhindi
 Plantain|1|.60|0|1AFIL|green banana yellow
@@ -242,6 +244,8 @@ Risotto rice|500 g|1.60|0|1D|arborio
 Microwave rice|250 g|1.10|0|0|pouch
 Egg noodles|250 g|1.10|0|0A|chinese
 Rice noodles|250 g|1.50|0|1A|vermicelli
+Udon noodles|200 g|1.60|0|1A|japanese
+Rice paper|400 g|3.00|0|2A|vietnamese summer roll wrappers
 Instant noodles|5 packs|2.60|0|0A|ramen indomie pot
 Couscous|500 g|1.20|0|0T|
 Bulgur wheat|500 g|1.40|0|1T|
@@ -295,6 +299,15 @@ Mustard|185 g|1.00|0|0|sauce dijon english
 Brown sauce|450 g|1.90|0|0|hp
 Soy sauce|150 ml|1.20|0|0A|dark light
 Oyster sauce|250 ml|2.00|0|1A|
+Hoisin sauce|250 ml|2.00|0|1A|chinese duck
+Black bean sauce|350 g|2.40|0|1A|chinese fermented
+Chilli oil|210 g|3.50|0|1A|chinese chilli crisp lao gan ma
+Doubanjiang|368 g|3.20|0|2A|chinese chilli bean paste sichuan
+Shaoxing wine|640 ml|4.50|0|2A|chinese cooking rice wine alcohol
+Rice vinegar|150 ml|1.80|0|1A|chinese japanese sushi
+Sichuan peppercorns|50 g|2.50|0|2A|chinese spice szechuan
+Star anise|50 g|2.00|0|1A|chinese spice
+Five spice|40 g|1.20|0|0A|chinese spice powder
 Fish sauce|200 ml|2.00|0|1A|thai
 Sweet chilli sauce|300 ml|1.50|0|0A|
 Sriracha|435 ml|3.50|0|1A|hot chilli sauce
@@ -375,6 +388,9 @@ Yorkshire puddings|12|1.30|0|0|roast
 Frozen samosas|12|2.50|0|1I|indian snack
 Dumplings|400 g|3.50|0|1A|gyoza dim sum
 Spring rolls|12|2.50|0|1A|chinese snack
+Prawn crackers|60 g|1.20|0|0A|chinese snack
+Bao buns|6|3.50|0|1A|chinese steamed mantou
+Wonton wrappers|250 g|2.50|0|2A|chinese pastry dumpling skins
 Vanilla ice cream|1 litre|2.20|0|0|dessert|icecream
 Ice lollies|6|1.80|0|0|dessert
 Puff pastry|500 g|1.90|0|0|baking
@@ -382,6 +398,7 @@ Frozen lasagne|400 g|2.40|0|0|ready meal
 == drinks
 Tea bags|240 g|2.53|1|0|black yorkshire pg|tea
 Green tea|20 bags|1.40|0|0AH|
+Jasmine tea|100 g|3.00|0|1A|chinese loose leaf
 Herbal tea|20 bags|1.60|0|0H|peppermint chamomile
 Instant coffee|100 g jar|3.49|1|0|nescafe|coffee
 Ground coffee|227 g|4.00|0|0D|cafetiere filter
@@ -402,6 +419,18 @@ Beer|4 x 440 ml|5.00|0|0|lager ale cans alcohol
 Cider|4 x 440 ml|5.00|0|0|alcohol
 Red wine|75 cl|7.50|0|0D|alcohol bottle
 White wine|75 cl|7.50|0|0D|alcohol bottle
+Rosé wine|75 cl|7.50|0|0D|alcohol bottle pink|rose-wine
+Prosecco|75 cl|8.00|0|0D|alcohol sparkling wine fizz bottle
+Champagne|75 cl|25.00|0|1D|alcohol sparkling wine fizz bottle
+Stout|4 x 440 ml|5.80|0|0|alcohol guinness beer cans
+Vodka|70 cl|16.00|0|0|alcohol spirit smirnoff bottle
+Gin|70 cl|17.00|0|0|alcohol spirit gordons bottle
+Whisky|70 cl|18.00|0|0|alcohol spirit scotch whiskey bourbon bottle
+Rum|70 cl|17.00|0|0|alcohol spirit white dark spiced bottle
+Brandy|70 cl|17.00|0|0|alcohol spirit cognac bottle
+Sake|72 cl|14.00|0|2A|alcohol japanese rice wine
+Soju|350 ml|5.00|0|2A|alcohol korean spirit
+Baijiu|50 cl|18.00|0|2A|alcohol chinese spirit
 Alcohol-free beer|4 x 330 ml|3.80|0|1|lager
 == home
 Toilet roll|9 rolls|4.50|0|0|loo paper tissue andrex|looroll
