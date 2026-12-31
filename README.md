@@ -6,6 +6,7 @@ Find groceries near you: the closest shops, what your list would cost at each, w
 - **Map** finds any UK postcode or town. Tap it for the postcode there, move it and choose Search this area, or use the target button to follow your position as you move (website only). The website shows real streets. The Claude version shows the coast, towns and postcode districts.
 - **Browse** is the home page: picture tiles for more than 400 groceries in 15 categories, with the cheapest and nearest shop for each. Search understands other names (cilantro, eggplant), types (berries, cheese, fizzy drink) and small typos. Chips narrow it to vegan, halal, Asian, African and Caribbean, Turkish, South Asian, Polish, Latin American, health food or deli. Anything missing can be added to your list by name. A running total stays in view.
 - **Paste a list**, on My list, reads a note copied from anywhere: one grocery a line or commas between them, with amounts (`2 x milk`, `500g mince`, `6 eggs`), tick boxes and common Chinese names. You check the matches before anything is added.
+- **Use camera**, on My list: inside Claude, photograph a handwritten list or the groceries themselves and Claude works out each one. On the website, scan a barcode (looked up in Open Food Facts) or type its number. You check everything before it is added.
 - **Local and world shops** covers Chinese, South Asian, Turkish, Polish, African and Caribbean, Latin American and other grocers, corner shops and off licences. Where a shop's food comes from is read from its name and map labels.
 - **What a shop sells** goes by its kind, its name and its map labels. A halal butcher shows no pork, a Caribbean greengrocer shows yam and plantain. "Usually" means nearly every shop like it does, "may have it" means some do.
 - **My list** keeps quantities and what you have already picked up.
@@ -30,6 +31,10 @@ The website uses your phone's location and looks up shops anywhere through OpenS
 Postcode districts in `geo.json`: [postcodes.io](https://postcodes.io), from Office for National Statistics and Ordnance Survey data, Crown copyright. Towns: [GeoNames](https://www.geonames.org/), CC BY 4.0. Coast: Natural Earth.
 
 Shops © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Photo credits are in `img/credits.json`.
+
+## Barcode reader
+
+`lib/zxing.js` is [ZXing](https://github.com/zxing-js/library) 0.23.0, Apache 2.0 (`lib/zxing-LICENSE.txt`). It loads only when the camera is opened.
 
 ## Tests
 
