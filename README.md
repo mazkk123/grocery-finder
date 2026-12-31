@@ -8,6 +8,7 @@ Find groceries near you: the closest shops, what your list would cost at each, w
 - **Paste a list**, on My list, reads a note copied from anywhere: one grocery a line or commas between them, with amounts (`2 x milk`, `500g mince`, `6 eggs`), tick boxes and common Chinese names. You check the matches before anything is added.
 - **Use camera**, on My list: inside Claude, photograph a handwritten list or the groceries themselves and Claude works out each one. On the website, scan a barcode (looked up in Open Food Facts) or type its number. You check everything before it is added.
 - **Nutrition**: tap Nutrition on a grocery, or scan it, to see what is in a serving next to the daily amounts for a man and a woman.
+- **Theme**: Auto, Light or Dark, at the foot of every tab. Remembered on that device.
 - **Local and world shops** covers Chinese, South Asian, Turkish, Polish, African and Caribbean, Latin American and other grocers, corner shops and off licences. Where a shop's food comes from is read from its name and map labels.
 - **What a shop sells** goes by its kind, its name and its map labels. A halal butcher shows no pork, a Caribbean greengrocer shows yam and plantain. "Usually" means nearly every shop like it does, "may have it" means some do.
 - **My list** keeps quantities and what you have already picked up.

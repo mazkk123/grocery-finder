@@ -1,5 +1,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#13231a);--ink:light-dark(#16281c,#f3f7f2);--soft:light-dark(#506356,#adc0b1);--line:light-dark(#d8e3d8,#2c4535);--leaf:#1c6b36;--act:light-dark(#1c6b36,#8bd89a);--sun:#ffd23f;--panel:light-dark(#e9f4e6,#1d3527);--red:light-dark(#c22d23,#ff9a8d);--map:light-dark(#f2f5ec,#1a3022);--sea:light-dark(#b9dfe8,#0d3440)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* The choice made on the page comes after, so it wins over the phone and over Claude. */
+:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}h1{font-weight:900;font-size:clamp(36px,9vw,52px)}h2{font-weight:900;font-size:26px}h3{font-size:19px;font-weight:700}p{margin:0}a{color:var(--act)}
@@ -88,3 +90,4 @@ header.slim{padding:12px 0 24px}header.slim>svg{display:none}header.slim h1{font
 .lv{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}.lv:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px;background:#2f9e4f}.lv.Medium:before{background:#e0a100}.lv.High:before{background:#d33a2c}
 #nbody table{width:100%;border-collapse:collapse;font-size:15px}#nbody td,#nbody th{padding:6px 0;border-bottom:1px solid var(--line);text-align:right}#nbody td:first-child,#nbody th:first-child{text-align:left}
 #nbody details p{margin:12px 0 0}.nk+.nr{margin-top:6px}#nbody .nr+.soft{margin:4px 0 10px}
+.looks{max-width:420px;margin:32px 0 0}.looks h3{font-size:17px;margin:0 0 8px}.looks .soft{margin:6px 0 0;font-size:14px}
