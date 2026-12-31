@@ -7,6 +7,7 @@ Find groceries near you: the closest shops, what your list would cost at each, w
 - **Browse** is the home page: picture tiles for more than 400 groceries in 15 categories, with the cheapest and nearest shop for each. Search understands other names (cilantro, eggplant), types (berries, cheese, fizzy drink) and small typos. Chips narrow it to vegan, halal, Asian, African and Caribbean, Turkish, South Asian, Polish, Latin American, health food or deli. Anything missing can be added to your list by name. A running total stays in view.
 - **Paste a list**, on My list, reads a note copied from anywhere: one grocery a line or commas between them, with amounts (`2 x milk`, `500g mince`, `6 eggs`), tick boxes and common Chinese names. You check the matches before anything is added.
 - **Use camera**, on My list: inside Claude, photograph a handwritten list or the groceries themselves and Claude works out each one. On the website, scan a barcode (looked up in Open Food Facts) or type its number. You check everything before it is added.
+- **Nutrition**: tap Nutrition on a grocery, or scan it, to see what is in a serving next to the daily amounts for a man and a woman.
 - **Local and world shops** covers Chinese, South Asian, Turkish, Polish, African and Caribbean, Latin American and other grocers, corner shops and off licences. Where a shop's food comes from is read from its name and map labels.
 - **What a shop sells** goes by its kind, its name and its map labels. A halal butcher shows no pork, a Caribbean greengrocer shows yam and plantain. "Usually" means nearly every shop like it does, "may have it" means some do.
 - **My list** keeps quantities and what you have already picked up.
@@ -31,6 +32,10 @@ The website uses your phone's location and looks up shops anywhere through OpenS
 Postcode districts in `geo.json`: [postcodes.io](https://postcodes.io), from Office for National Statistics and Ordnance Survey data, Crown copyright. Towns: [GeoNames](https://www.geonames.org/), CC BY 4.0. Coast: Natural Earth.
 
 Shops © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Photo credits are in `img/credits.json`.
+
+## Nutrition figures
+
+`nutrition.js` is built by `python3 -I tools/nutrition.py cofid.xlsx` from the [UK Composition of Foods Integrated Dataset 2021](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid). `tools/nutrition-map.txt` says which food and serving size each grocery uses; the serving sizes are ours. Daily amounts are the Government Dietary Recommendations (2016), and low, medium and high follow the UK front-of-pack guidance (2016). All are under the Open Government Licence v3.0. Scanned products use their label from Open Food Facts (ODbL).
 
 ## Barcode reader
 

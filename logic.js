@@ -116,4 +116,25 @@ function split(L,o){let best=null;const c=[...new Set([...L.slice().sort(ORDER.b
  for(let x=0;x<c.length;x++)for(let y=x+1;y<c.length;y++){const a=c[x],b=c[y],m=trip(a,b,o.mode),A=[],B=[];let paid=0,gap=0,miss=[];
   for(const[id,q]of Object.entries(o.list)){const i=o.item(id);if(!i)continue;const ka=sells(a,i,o.seen,o.now),kb=sells(b,i,o.seen,o.now),pa=has(ka)?priceAt(a,i,o).p+(ka==='may'?.3:0):1/0,pb=has(kb)?priceAt(b,i,o).p+(kb==='may'?.3:0):1/0;if(pa===1/0&&pb===1/0){miss.push(i);gap+=i.p*1.15*q;continue}(pa<=pb?A:B).push(i);paid+=Math.min(pa,pb)*q}
   if(!A.length||!B.length)continue;const min=a.t.min+b.t.min+m.min,go=travel(a.t.m+b.t.m+m.m,o),val=paid+gap+go+min/60*o.hour+miss.length*.4;if(!best||val<best.val)best={a,b,A,B,paid,gap,go,min,miss,all:paid+gap+go,val}}return best}
-if(typeof module!=='undefined')module.exports={productRow,readList,packs,fromOf,sellsBooze,money,foodsOf,stocks,findItems,has,ITEMS,brandOf,kindOf,metres,trip,openAt,sells,priceAt,basket,score,split,ORDER,MODES};
+// ---------- nutrition ----------
+// Daily amounts for people aged 19 to 64: Government Dietary Recommendations, Public Health England, 2016. [key, name, unit, man, woman, 1 = a most, 0 = an aim]
+// Sugars use the 90 g of total sugars on UK labels, because labels and food tables do not split out the free sugars that the 33 g and 27 g limits cover.
+const DAY=[['kcal','Energy','kcal',2500,2000,1],['fat','Fat','g',97,78,1],['sat','Saturates','g',31,24,1],['sugar','Sugars','g',90,90,1],['salt','Salt','g',6,6,1],['fibre','Fibre','g',30,30,0],['prot','Protein','g',55.5,45,0],['carb','Carbohydrate','g',333,267,0],
+ ['iron','Iron','mg',8.7,14.8,0],['ca','Calcium','mg',700,700,0],['k','Potassium','mg',3500,3500,0],['mg','Magnesium','mg',300,270,0],['c','Vitamin C','mg',40,40,0],['fol','Folate','µg',200,200,0],['b12','Vitamin B12','µg',1.5,1.5,0],['d','Vitamin D','µg',10,10,0]];
+const NKEY=['kcal','fat','sat','carb','sugar','fibre','prot','salt','ca','iron','k','mg','c','d','b12','fol'];
+const NUT=(()=>{const o=Object.create(null);for(const l of NUTR.split('\n')){const[id,g,lab,from,v]=l.split('|'),n={};v.split(',').forEach((x,i)=>{if(x!=='')n[NKEY[i]]=+x});o[id]={v:n,g:+g,lab,from}}return o})();
+const drinks=i=>i.cat==='drinks'&&i.id!=='hot-chocolate'||/milk$/i.test(i.n)&&['dairy','free'].includes(i.cat)||i.id==='coconut-milk-drink';
+// Low, medium and high in 100 g or 100 ml, and high in a large serving: Department of Health front-of-pack guidance, 2016.
+const LIM={fat:[3,17.5,21,1.5,8.75,10.5],sat:[1.5,5,6,.75,2.5,3],sugar:[5,22.5,27,2.5,11.25,13.5],salt:[.3,1.5,1.8,.3,.75,.9]};
+const level=(k,v,g,wet)=>{const l=LIM[k];if(!l||v===undefined)return'';const[a,b,c]=wet?l.slice(3):l;return v>b||g>(wet?150:100)&&v*g/100>c?'High':v>a?'Medium':'Low'};
+// A nutrition label, from a barcode lookup or read off a photo. Figures that cannot be right are thrown out.
+function cleanLabel(v){const o={};for(const[k,,u]of DAY){const x=v[k];if(x===null||x===undefined||x===''||!Number.isFinite(+x)||+x<0||+x>(k==='kcal'?950:u==='g'?100:1e5))continue;o[k]=+x}
+ if(o.kcal===undefined||o.sat>o.fat+.5||o.sugar>o.carb+.5||(o.fat||0)+(o.carb||0)+(o.prot||0)+(o.salt||0)>105)return null;const e=(o.fat||0)*9+(o.carb||0)*4+(o.prot||0)*4+(o.fibre||0)*2;return e>o.kcal*1.3+25||Object.keys(o).length<3?null:o}
+function offLabel(p){const n=p?.nutriments||{},g=(k,m=1)=>typeof n[k+'_100g']==='number'?n[k+'_100g']*m:undefined,v=cleanLabel({kcal:g('energy-kcal')??g('energy-kj',1/4.184),fat:g('fat'),sat:g('saturated-fat'),carb:g('carbohydrates'),sugar:g('sugars'),fibre:g('fiber'),prot:g('proteins'),salt:g('salt'),ca:g('calcium',1e3),iron:g('iron',1e3),k:g('potassium',1e3),mg:g('magnesium',1e3),c:g('vitamin-c',1e3),d:g('vitamin-d',1e6),b12:g('vitamin-b12',1e6),fol:g('vitamin-b9',1e6)});if(!v)return null;
+ const ok=(x,m)=>{x=Math.round(+x);return x>0&&x<=m?x:0};return{v,g:ok(p.serving_quantity,1000),pk:ok(p.product_quantity,5000)}}
+const share=(k,v,g)=>{const d=DAY.find(x=>x[0]===k),a=v*g/100;return{a,m:a/d[3]*100,w:a/d[4]*100}};
+const amount=(a,u)=>u==='kcal'?Math.round(a)+' kcal':(a===0?'0':a<.05?'under 0.1':a<10?String(+a.toFixed(1)):String(Math.round(a)))+' '+u;
+const pct=x=>x>0&&x<.5?'under 1%':Math.round(x)+'%';
+// How a scanned product differs from the usual version of that food, where the gap is worth knowing.
+function versus(v,t){const l=[];for(const[k,min]of[['kcal',25],['sat',1],['sugar',2],['salt',.15],['fibre',1]]){const a=v[k],b=t[k];if(a===undefined||b===undefined||Math.abs(a-b)<min||Math.abs(a-b)<b*.2)continue;const d=DAY.find(x=>x[0]===k);l.push(`${a>b?'more':'less'} ${d[1].toLowerCase()} (${amount(a,d[2])}, not ${amount(b,d[2])})`)}return l}
+if(typeof module!=='undefined')module.exports={DAY,NUT,level,cleanLabel,offLabel,share,amount,pct,versus,drinks,productRow,readList,packs,fromOf,sellsBooze,money,foodsOf,stocks,findItems,has,ITEMS,brandOf,kindOf,metres,trip,openAt,sells,priceAt,basket,score,split,ORDER,MODES};

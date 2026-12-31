@@ -1,0 +1,331 @@
+# Grocery id | food code in the UK Composition of Foods dataset (CoFID 2021) | grams in a typical serving | what that serving is
+bananas|14-318|100|1 banana
+apples|14-319|130|1 apple
+cooking-apples|14-362|100|100 g
+oranges|14-327|150|1 orange
+easy-peelers|14-326|80|1 large or 2 small
+lemons|14-129|20|a squeeze or slice
+limes|14-131|20|a squeeze or slice
+grapefruit|14-384|120|half
+pears|14-321|150|1 pear
+grapes|14-350|80|a handful
+strawberries|14-324|80|7 strawberries
+blueberries|14-325|80|a handful
+raspberries|14-375|80|a handful
+blackberries|14-388|80|a handful
+cherries|14-382|80|14 cherries
+plums|14-220|110|2 plums
+peaches|14-299|110|1 peach
+apricots|14-025|105|3 apricots
+kiwis|14-371|120|2 kiwis
+pineapple|14-376|80|1 large slice
+mango|14-378|80|2 slices
+papaya|14-390|80|1 slice
+melon|14-354|150|1 slice
+watermelon|14-296|200|1 slice
+pomegranate|14-226|80|3 tablespoons of seeds
+avocados|14-386|75|half
+figs|14-091|80|2 figs
+dates|14-394|30|3 dates
+passion-fruit|14-178|45|3 passion fruit
+lychees|14-142|90|6 lychees
+coconut|14-816|30|1 piece
+rhubarb|14-252|80|2 sticks
+jackfruit|13-259|80|1 handful
+guava|14-118|80|1 guava
+tomatoes|13-517|85|1 tomato
+cherry-tomatoes|13-519|80|7 tomatoes
+potatoes|13-489|175|3 egg-sized potatoes
+sweet-potatoes|13-463|130|1 sweet potato
+onions|13-499|80|1 small onion
+red-onions|13-499|80|1 small onion
+spring-onions|13-352|25|2 or 3
+shallots|13-342|30|1 shallot
+garlic|13-244|4|1 clove
+ginger|13-890|5|1 teaspoon, grated
+carrots|13-496|80|1 carrot
+parsnips|13-312|80|1 parsnip
+swede|13-359|80|3 tablespoons
+beetroot|13-164|80|3 small
+celery|13-636|80|3 sticks
+broccoli|13-502|80|2 spears
+cauliflower|13-512|80|8 florets
+white-cabbage|13-509|80|a sixth
+red-cabbage|13-190|80|a sixth
+brussels-sprouts|13-177|80|8 sprouts
+kale|13-234|80|4 tablespoons
+spinach|13-521|80|a cereal bowl, raw
+peppers|13-524|80|half
+chillies|13-317|10|1 chilli
+cucumber|13-523|80|a 5 cm piece
+rocket|13-522|20|a handful
+radishes|13-656|80|10 radishes
+mushrooms|13-505|80|4 mushrooms
+courgettes|13-627|80|half
+aubergine|13-161|80|a third
+butternut-squash|13-355|80|3 tablespoons
+leeks|13-624|80|1 leek
+green-beans|13-514|80|4 tablespoons
+sugar-snap-peas|13-143|80|a handful
+asparagus|13-157|80|5 spears
+sweetcorn|13-622|80|3 tablespoons
+chinese-leaf|13-187|80|a fifth
+bean-sprouts|13-426|80|2 handfuls
+fennel|13-241|80|a third
+okra|13-300|80|16 pods
+plantain|13-323|120|half
+yam|13-397|130|1 piece
+cassava|13-208|130|1 piece
+bitter-melon|13-252|80|half
+mooli|13-331|80|1 piece
+fresh-parsley|13-844|5|1 tablespoon
+fresh-coriander|13-888|5|1 tablespoon
+fresh-basil|13-804|5|1 tablespoon
+fresh-mint|13-836|5|1 tablespoon
+milk|12-313|200|1 glass
+whole-milk|12-596|200|1 glass
+skimmed-milk|12-307|200|1 glass
+goats-milk|12-328|200|1 glass
+butter|17-685|10|2 teaspoons
+spreadable-butter|17-655|10|2 teaspoons
+margarine|17-710|10|2 teaspoons
+ghee|17-640|10|2 teaspoons
+cheddar|12-346|30|a matchbox-sized piece
+mozzarella|12-360|30|a quarter of a ball
+parmesan|12-526|15|2 tablespoons, grated
+grated-cheese|12-346|30|a small handful
+feta|12-525|30|a matchbox-sized piece
+halloumi|12-496|60|2 slices
+paneer|12-495|50|3 cubes
+brie|12-344|30|1 wedge
+camembert|12-345|30|1 wedge
+goats-cheese|12-357|30|1 slice
+stilton|12-367|30|a matchbox-sized piece
+red-leicester|12-485|30|a matchbox-sized piece
+cream-cheese|12-551|30|1 tablespoon
+cottage-cheese|12-539|75|a quarter of a tub
+mascarpone|12-490|30|1 tablespoon
+ricotta|12-176|50|2 tablespoons
+yoghurt|12-380|150|1 pot
+greek-yoghurt|12-555|125|a quarter of a tub
+natural-yoghurt|12-184|125|a quarter of a tub
+single-cream|12-332|30|2 tablespoons
+double-cream|12-334|30|2 tablespoons
+creme-fraiche|12-335|30|2 tablespoons
+eggs|12-937|100|2 eggs
+fresh-custard|12-543|120|a small bowl
+bread|11-980|80|2 slices
+wholemeal-bread|11-981|80|2 slices
+seeded-bread|11-947|80|2 slices
+baguette|11-978|60|a quarter
+ciabatta|11-969|60|half
+bread-rolls|11-1006|50|1 roll
+burger-buns|11-1006|55|1 bun
+hot-dog-rolls|11-1006|50|1 roll
+pitta-bread|11-974|60|1 pitta
+naan|11-973|130|1 naan
+chapatis|11-987|45|1 chapati
+wraps|11-925|60|1 wrap
+bagels|11-970|85|1 bagel
+crumpets|11-989|110|2 crumpets, toasted
+english-muffins|11-541|65|1 muffin
+croissants|11-988|50|1 croissant
+doughnuts|11-849|70|1 doughnut
+scones|11-993|70|1 scone
+sausage-rolls|19-468|65|1 sausage roll
+baklava|11-842|40|1 piece
+cake|11-831|60|1 slice
+cupcakes|11-839|40|1 cake
+chicken|18-290|150|1 breast, raw
+chicken-thighs|18-289|120|1 thigh, no skin
+chicken-wings|18-295|100|2 wings
+whole-chicken|18-297|150|a sixth, with skin
+duck|18-371|150|a sixth, with skin
+mince|18-469|125|a quarter of a pack
+beef-steak|18-471|225|1 steak
+diced-beef|18-077|130|a third of a pack
+beef-joint|18-085|150|a sixth
+beef-burgers|19-651|113|1 burger
+oxtail|18-419|150|1 or 2 pieces
+lamb-chops|18-476|130|1 or 2 chops
+lamb-mince|18-481|125|a quarter of a pack
+diced-lamb|18-182|130|a third of a pack
+pork-chops|18-536|165|1 chop
+pork-belly|18-557|150|a quarter of a pack
+pork-shoulder|18-549|150|a tenth
+gammon-joint|19-020|150|a sixth
+sausages|19-510|115|2 sausages
+bacon|19-497|60|2 rashers
+cooked-ham|19-496|30|1 slice
+cooked-chicken-slices|19-538|30|2 slices
+salami|19-517|25|5 slices
+chorizo|19-516|30|5 slices
+black-pudding|19-113|60|2 slices
+liver|18-413|100|1 or 2 slices
+salmon|16-356|120|1 fillet
+smoked-salmon|16-412|50|2 slices
+cod-fillets|16-372|140|1 fillet
+haddock-fillets|16-375|140|1 fillet
+sea-bass|16-385|90|1 fillet
+mackerel|16-393|125|1 fillet
+tuna-steaks|16-399|120|1 steak
+trout|16-395|125|1 fillet
+fresh-prawns|16-387|75|half a pack
+mussels|16-497|100|100 g, out of the shell
+squid|16-263|100|a third of a pack
+crab|16-452|50|half a pack
+tilapia|16-154|125|1 fillet
+red-snapper|16-126|125|1 fillet
+salt-fish|16-158|40|before soaking
+tofu|13-570|100|a third of a pack
+tempeh|13-118|100|half a pack
+vegetarian-sausages|15-658|100|2 sausages
+soya-milk|12-523|200|1 glass
+dairy-free-yoghurt|12-609|125|a quarter of a tub
+pasta|11-716|75|a portion, dry
+spaghetti|11-716|75|a portion, dry
+lasagne-sheets|11-716|75|a portion, dry
+fresh-pasta|11-726|150|half a pack
+rice|11-857|75|a portion, dry
+long-grain-rice|11-861|75|a portion, dry
+brown-rice|11-868|75|a portion, dry
+jasmine-rice|11-874|75|a portion, dry
+risotto-rice|11-878|75|a portion, dry
+microwave-rice|11-862|125|half a pouch
+egg-noodles|11-719|60|1 nest, dry
+couscous|11-901|60|a portion, dry
+bulgur-wheat|11-904|60|a portion, dry
+quinoa|14-843|60|a portion, dry
+red-lentils|13-657|60|a portion, dry
+chickpeas|13-670|120|half a tin, drained
+kidney-beans|13-660|120|half a tin, drained
+butter-beans|13-559|120|half a tin, drained
+beans|13-532|200|half a tin
+chopped|13-530|200|half a tin
+tomato-puree|13-531|15|1 tablespoon
+tinned-sweetcorn|13-529|80|3 tablespoons
+tuna|16-416|56|half a tin, drained
+sardines|16-440|90|1 tin, drained
+soup|17-652|200|half a tin
+coconut-milk|14-889|100|a quarter of a tin
+tinned-peaches|14-188|120|half a tin, in juice
+flour|11-886|50|a portion in baking
+self-raising-flour|11-888|50|a portion in baking
+bread-flour|11-887|50|a portion in baking
+chapati-flour|11-895|50|a portion in baking
+cornflour|11-1045|10|2 teaspoons
+sugar|17-063|5|1 teaspoon
+brown-sugar|17-060|5|1 teaspoon
+icing-sugar|17-062|15|1 tablespoon
+oil|17-038|11|1 tablespoon
+vegetable-oil|17-686|11|1 tablespoon
+sunflower-oil|17-045|11|1 tablespoon
+coconut-oil|17-031|11|1 tablespoon
+sesame-oil|17-043|3|1 teaspoon
+palm-oil|17-039|11|1 tablespoon
+table-salt|17-367|1|a large pinch
+curry-powder|13-876|5|2 teaspoons
+tomato-ketchup|17-709|15|1 tablespoon
+mayonnaise|17-654|15|1 tablespoon
+mustard|17-364|5|1 teaspoon
+brown-sauce|17-706|15|1 tablespoon
+soy-sauce|17-721|15|1 tablespoon
+pesto|17-622|45|a quarter of a jar
+pasta-sauce|17-619|125|a quarter of a jar
+curry-sauce|17-626|110|a quarter of a jar
+curry-paste|17-720|30|2 tablespoons
+houmous|13-556|50|a quarter of a tub
+tahini|14-847|15|1 tablespoon
+olives|14-340|30|10 olives
+gherkins|13-246|30|1 gherkin
+pickled-onions|13-309|30|2 onions
+sauerkraut|13-336|80|3 tablespoons
+nori-sheets|13-340|3|1 sheet
+gari|11-899|60|a portion, dry
+ackee|13-145|100|a third of a tin, drained
+oats|11-788|40|a bowl, dry
+cornflakes|11-742|30|a bowl
+wheat-biscuits|11-773|38|2 biscuits
+granola|11-939|45|a bowl
+muesli|11-780|45|a bowl
+sugary-cereal|11-749|30|a bowl
+peanut|14-892|15|1 tablespoon
+jam|17-073|15|1 tablespoon
+marmalade|17-078|15|1 tablespoon
+honey|17-050|15|1 tablespoon
+chocolate-spread|17-687|15|1 tablespoon
+yeast-extract|17-517|4|1 thin spread
+pancakes|11-544|60|2 pancakes
+crisps|17-671|25|1 small bag
+tortilla-chips|17-644|30|a handful
+popcorn|17-692|20|a small bowl
+mixed-nuts|14-880|30|a small handful
+almonds|14-896|30|a small handful
+cashews|14-811|30|a small handful
+peanuts|14-834|30|a small handful
+raisins|14-393|30|1 tablespoon
+dried-apricots|14-392|30|4 apricots
+biscuits|11-799|30|2 biscuits
+cookies|11-815|25|2 cookies
+shortbread|11-802|20|1 piece
+crackers|11-820|25|3 crackers
+oatcakes|11-823|30|3 oatcakes
+cereal-bars|11-819|30|1 bar
+milk-chocolate|17-648|25|6 small squares
+dark-chocolate|17-491|25|6 small squares
+sweets|17-647|30|a small handful
+pork-pie|19-467|110|a quarter of a large pie
+peas|13-527|80|3 tablespoons
+frozen-sweetcorn|13-622|80|3 tablespoons
+chips|13-487|165|a portion, baked
+potato-wedges|13-483|165|a portion, cooked
+roast-potatoes|13-534|150|3 potatoes, cooked
+fishfingers|16-405|84|3 fish fingers, grilled
+pizza|11-936|225|half a pizza
+garlic-bread|11-937|50|a quarter of a baguette
+yorkshire-puddings|11-1146|40|2 small
+frozen-samosas|15-305|50|1 samosa
+icecream|12-508|50|1 scoop
+ice-lollies|12-389|70|1 lolly
+puff-pastry|11-852|60|a portion, uncooked
+frozen-lasagne|19-523|400|1 pack, cooked
+tea|17-165|250|1 mug, no milk
+green-tea|17-171|250|1 mug
+herbal-tea|17-172|250|1 mug
+coffee|17-159|250|1 mug, no milk
+ground-coffee|17-833|250|1 mug, no milk
+coffee-beans|17-833|250|1 mug, no milk
+hot-chocolate|17-498|18|2 heaped teaspoons of powder
+juice|14-329|150|1 small glass
+apple-juice|14-331|150|1 small glass
+smoothie|17-747|150|1 small glass
+squash|17-847|250|1 glass, diluted
+cola|17-175|330|1 can
+lemonade|17-179|330|1 can
+tonic-water|17-736|150|1 small can
+energy-drink|17-672|250|1 small can
+beer|17-749|440|1 can
+cider|17-222|440|1 can
+red-wine|17-752|175|1 medium glass
+white-wine|17-756|175|1 medium glass
+rose-wine|17-754|175|1 medium glass
+prosecco|17-757|125|1 flute
+champagne|17-757|125|1 flute
+stout|17-767|440|1 can
+vodka|17-247|25|1 single
+gin|17-247|25|1 single
+whisky|17-247|25|1 single
+rum|17-247|25|1 single
+brandy|17-247|25|1 single
+alcohol-free-beer|17-212|330|1 bottle
+frozen-prawns|16-387|75|a third of a pack
+savoy-cabbage|13-510|80|a sixth
+scotch-bonnet|13-317|10|1 chilli
+chicken-drumsticks|18-289|100|2 drumsticks, meat only
+leg-of-lamb|18-138|100|3 slices, roasted
+vinegar|17-339|15|1 tablespoon
+gravy-granules|17-724|10|2 teaspoons, dry
+still-water|17-377|250|1 glass
+sparkling-water|17-377|250|1 glass
+lettuce|13-520|80|a cereal bowl
+baby-potatoes|13-618|175|3 egg-sized potatoes
