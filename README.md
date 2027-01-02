@@ -6,8 +6,8 @@ Find groceries near you: the closest shops, what your list would cost at each, w
 - **Map** finds any UK postcode or town. Tap it for the postcode there, move it and choose Search this area, or use the target button to follow your position as you move (website only). The website shows real streets. The Claude version shows the coast, towns and postcode districts.
 - **Browse** is the home page: picture tiles for more than 400 groceries in 15 categories, with the cheapest and nearest shop for each. Search understands other names (cilantro, eggplant), types (berries, cheese, fizzy drink) and small typos. Chips narrow it to vegan, halal, Asian, African and Caribbean, Turkish, South Asian, Polish, Latin American, health food or deli. Anything missing can be added to your list by name. A running total stays in view.
 - **Paste a list**, on My list, reads a note copied from anywhere: one grocery a line or commas between them, with amounts (`2 x milk`, `500g mince`, `6 eggs`), tick boxes and common Chinese names. You check the matches before anything is added.
-- **Use camera**, on My list: inside Claude, photograph a handwritten list or the groceries themselves and Claude works out each one. On the website, scan a barcode (looked up in Open Food Facts) or type its number. You check everything before it is added.
-- **At home**, on My list: photograph your fridge and cupboards (inside Claude), scan barcodes (on the website), paste or type what you have. Mark things low or gone, tick what to buy, and it goes on your list with the shops that sell it. Finishing a shop puts what you bought back at home, and Browse offers it again under Buy again.
+- **Use camera**, on My list: inside Claude, photograph a handwritten list or the groceries themselves and Claude works out each one. On the website, photograph the groceries: the app names what it is sure of, and you tap anything else in the photo to name it. Or scan a barcode (looked up in Open Food Facts) or type its number. You check everything before it is added.
+- **At home**, on My list: photograph your fridge and cupboards, scan barcodes (on the website), paste or type what you have. Mark things low or gone, tick what to buy, and it goes on your list with the shops that sell it. Finishing a shop puts what you bought back at home, and Browse offers it again under Buy again.
 - **Nutrition**: tap Nutrition on a grocery, or scan it, to see what is in a serving next to the daily amounts for a man and a woman.
 - **Theme**: Auto, Light or Dark, at the foot of every tab. Remembered on that device.
 - **Local and world shops** covers Chinese, South Asian, Turkish, Polish, African and Caribbean, Latin American and other grocers, corner shops and off licences. Where a shop's food comes from is read from its name and map labels.
@@ -38,6 +38,14 @@ Shops © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), 
 ## Nutrition figures
 
 `nutrition.js` is built by `python3 -I tools/nutrition.py cofid.xlsx` from the [UK Composition of Foods Integrated Dataset 2021](https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid). `tools/nutrition-map.txt` says which food and serving size each grocery uses; the serving sizes are ours. Daily amounts are the Government Dietary Recommendations (2016), and low, medium and high follow the UK front-of-pack guidance (2016). All are under the Open Government Licence v3.0. Scanned products use their label from Open Food Facts (ODbL).
+
+## Photo reader on the website
+
+The website has no Claude, so a small image model runs in the browser and photos never leave the device. It is the image half of [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224) by Google, Apache 2.0, in [this ONNX copy](https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX) (63 MB). The browser fetches a fixed version from Hugging Face at the first photo, checks it and keeps it. `lib/ort/` is [ONNX Runtime Web](https://onnxruntime.ai) 1.23.2, MIT.
+
+`lib/sight.json` says what each grocery looks like. Run `tools/sight.py` again after adding groceries to `items.js`, or the reader will not know them.
+
+How good it is: on 200 shop photos of single fruit, vegetables and cartons ([Grocery Store Dataset](https://github.com/marcusklasson/GroceryStoreDataset)) the first guess was right for 3 in 4, and the right name was in the first three for 9 in 10. On 22 items tapped in real fridge photos it was 16, and all 22 in the first three. Looking over a full fridge by itself it only finds the obvious things, so tap the rest. It cannot read writing. Claude does better at all of this.
 
 ## Barcode reader
 
