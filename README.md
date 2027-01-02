@@ -52,7 +52,7 @@ A photo of a fridge is looked at in six or so big overlapping squares. `lib/sigh
 
 ## Label reader on the website
 
-`lib/label-find.onnx` and `lib/label-read.onnx` are the PP-OCRv3 models from [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), Apache 2.0, in the ONNX copies shipped with [RapidOCR](https://github.com/RapidAI/RapidOCR). `readPieces` in `logic.js` turns the words into figures. On 81 real labels from the [Open Food Facts label photos](https://huggingface.co/datasets/openfoodfacts/nutrition-table-detection) the energy added up on 47, which the app says, and the others ask you to check. Of 28 that added up and matched the recorded energy, protein was the same on 25.
+`lib/label-find.onnx` and `lib/label-read.onnx` are the PP-OCRv3 models from [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), Apache 2.0, in the ONNX copies shipped with [RapidOCR](https://github.com/RapidAI/RapidOCR). `readPieces` in `logic.js` turns the words into figures. On 81 real labels from the [Open Food Facts label photos](https://huggingface.co/datasets/openfoodfacts/nutrition-table-detection) the energy added up on 50, which the app says, and the others ask you to check. Of 31 that added up and matched the recorded energy, protein was the same on 28.
 
 `similar.json` holds label figures for about 2,600 products from ten chains, from [Open Food Facts](https://world.openfoodfacts.org), ODbL, December 2026. Shoppers type these in, so some are old or wrong. To rebuild it, run `tools/similar-rows.py`, then `node tools/similar.js uk.json`.
 
