@@ -15,7 +15,7 @@ items = json.loads(subprocess.check_output(['node', '-e', JS], cwd=D))
 # Things that are in a kitchen photo but are not groceries.
 NOT = ['an empty fridge shelf', 'a wall', 'a kitchen table', 'a person', 'a hand', 'a plastic food container', 'a white surface', 'a kitchen worktop', 'a plate', 'a blurry photo', 'a glass shelf', 'a bowl of leftovers', 'a carrier bag', 'a fridge door', 'a cupboard', 'a floor', 'a cooker']
 # Often guessed wrongly for a bag, a bottle of milk or a tub, so they need to be a clearer match.
-LESS = ['baby-formula', 'baby-food', 'cling-film', 'kitchen-foil', 'bin-bags', 'goat-meat', 'goats-milk', 'lactose-free-milk', 'cat-food', 'dog-food']
+LESS = ['baby-formula', 'baby-food', 'cling-film', 'kitchen-foil', 'bin-bags', 'goat-meat', 'goats-milk', 'lactose-free-milk', 'cat-food', 'dog-food', 'bleach', 'washup', 'washing-powder', 'dishwasher-tablets']
 tk = Tokenizer.from_file(sys.argv[2]); tk.enable_padding(length=64, pad_id=0); tk.enable_truncation(64)
 net = ort.InferenceSession(sys.argv[1])
 unit = lambda a: a / np.linalg.norm(a, axis=1, keepdims=True)
