@@ -137,4 +137,36 @@ const amount=(a,u)=>u==='kcal'?Math.round(a)+' kcal':(a===0?'0':a<.05?'under 0.1
 const pct=x=>x>0&&x<.5?'under 1%':Math.round(x)+'%';
 // How a scanned product differs from the usual version of that food, where the gap is worth knowing.
 function versus(v,t){const l=[];for(const[k,min]of[['kcal',25],['sat',1],['sugar',2],['salt',.15],['fibre',1]]){const a=v[k],b=t[k];if(a===undefined||b===undefined||Math.abs(a-b)<min||Math.abs(a-b)<b*.2)continue;const d=DAY.find(x=>x[0]===k);l.push(`${a>b?'more':'less'} ${d[1].toLowerCase()} (${amount(a,d[2])}, not ${amount(b,d[2])})`)}return l}
-if(typeof module!=='undefined')module.exports={DAY,NUT,level,cleanLabel,offLabel,share,amount,pct,versus,drinks,productRow,readList,packs,fromOf,sellsBooze,money,foodsOf,stocks,findItems,has,ITEMS,brandOf,kindOf,metres,trip,openAt,sells,priceAt,basket,score,split,ORDER,MODES};
+// ---------- reading a nutrition label from a photo ----------
+// Reads the text of a UK label. Names come in any order and any layout, and the figure for 100 g follows its name.
+const LROWS=[['kcal',/\benergy\b|\bcalories\b/],['sat',/saturat|\bsaturés/],['mono',/mono|poly|trans fat|omega|starch|polyol|of which [^s]*unsat/],['sugar',/sugars?\b/],['carb',/carboh\w*|carbs\b/],['fat',/\bfat\b/],['fibre',/\bfib(?:re|er)\b/],['prot',/\bprote[iln1]+n?/],['salt',/\bsalt\b/],['end',/reference intake|vitamin|sodium|typical values per (?!100)|ingredients/]];
+// Puts pieces of text found in a photo back into lines, left to right, for a label that is tilted or curved. Each piece is [x,y,w,h,slope,text].
+function inLines(l){const m=l.filter(b=>b[2]>b[3]*3).map(b=>b[4]).sort((a,b)=>a-b),k=m.length?m[m.length>>1]:0,p=l.map(([x,y,w,h,,t])=>({x,w,h,t,y:y+h/2-k*(x+w/2)})).sort((a,b)=>a.x-b.x),rows=[];
+ // Each piece joins the line whose nearest piece on its left sits at the same height.
+ for(const b of p){let best=null,d=1e9;for(const r of rows){const e=r.at(-1);if(e.x+e.w*.7>b.x+b.w*.3)continue;const g=Math.abs(e.y-b.y);if(g<Math.min(e.h,b.h)*.6&&g<d){d=g;best=r}}best?best.push(b):rows.push([b])}
+ return rows.sort((a,b)=>a[0].y-b[0].y).map(r=>r.map(b=>b.t).join('  ')).join('\n')}
+function readLabel(text){const t=String(text).toLowerCase().replace(/of\s*which/g,' of which ').replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d\s*(?:mg|g|ml|kj|kcal))(?=[a-z])/g,'$1 ').replace(/\b(?:per|pro)(?=100)/g,'per ').replace(/(\d)\s*[,·]\s*(\d)/g,'$1.$2').replace(/[oq](?=[.]\d)|(?<=\d[.]|<)[oq]/g,'0').replace(/\b(?:nil|trace|negligible)\b/g,' 0g ').replace(/[|\[\]{}]/g,' ');
+ // Which column is for 100 g: the first, unless another amount is named before it.
+ const h=t.search(/(?:per|pro|\/)?\s*100\s*(?:g|9|m[li1])/),head=h<0?'':t.slice(t.lastIndexOf('\n',h)+1,h),col=/per\s+(?!100)[^\n]*$|\bserving\b[^\n]*$|per\s+\d+\s*(?:g|ml)[^\n]*$/.test(head)&&!/energy|protein|\bfat\b/.test(head)?1:0;
+ const at=[];for(const[k,re]of LROWS)for(const m of t.matchAll(new RegExp(re,'g')))at.push({k,i:m.index,e:m.index+m[0].length});at.sort((a,b)=>a.i-b.i);
+ const o={},nums=s=>[...s.matchAll(/(\d+(?:\.\d+)?)\s*(mg|g|%|kj|kcal)?/g)].filter(m=>m[2]!=='%').map(m=>{let d=m[1];
+   // A g is often read as a 9.
+   if(m[2]!=='g'&&/9$/.test(d)&&(/\.\d+9$/.test(d)&&!/^0\.\d9$/.test(d)||/^\d\d+9$/.test(d)&&+d>100))d=d.slice(0,-1);return m[2]==='mg'?+d/1e3:+d}).filter(Number.isFinite);
+ const pick=l=>l.length>col?l[col]:l[0];
+ for(let n=0;n<at.length;n++){const{k,e}=at[n];if(k==='mono'||k==='end'||o[k]!==undefined)continue;let j=n+1;while(j<at.length&&at[j].k==='kcal'&&k==='kcal')j++;const s=t.slice(e,at[j]?.i??e+160).slice(0,160);
+  if(k==='kcal'){const kc=[...s.matchAll(/(\d{1,4}(?:\.\d+)?)\s*(?:kcal|kca|cal)/g)].map(m=>+m[1]),kj=[...s.matchAll(/(\d{2,5}(?:\.\d+)?)\s*k(?:[jil]|(?![a-z]))/g)].map(m=>+m[1]),a=pick(kc),b=pick(kj)/4.184,l=nums(s).filter(x=>x>4);let v=a??(kj.length?b:undefined);if(v===undefined&&l.length)v=l.find(x=>l.some(y=>Math.abs(y/x-4.184)<.15))??l[0];if(a&&b&&Math.abs(a/b-1)>.12){const near=x=>[x,x%1e3,x%100,x/10];v=near(a).find(x=>x&&Math.abs(x/b-1)<.05)??a;o.kj=b}if(v!==undefined)o.kcal=Math.round(v);continue}
+  const v=pick(nums(s.split(/\n/).slice(0,3).join('\n')));if(v!==undefined)o[k]=v}
+ for(const k in o)if(!['kcal','kj'].includes(k)&&o[k]>100)o[k]/=10;if(o.salt>=10)o.salt/=100;if(o.fibre>=30&&Number.isInteger(o.fibre))o.fibre/=10;
+ // A lost decimal point shows up as energy that does not add up. Put one back if that settles it.
+ const en=x=>(x.fat||0)*9+(x.carb||0)*4+(x.prot||0)*4+(x.fibre||0)*2,off=(x,q)=>Math.abs(en(x)-q)/Math.max(q,20),full=['fat','carb','prot'].every(k=>o[k]!==undefined);let sure=false;
+ if(full&&(o.kcal||o.kj)){let best={d:1e9};for(const q of[o.kcal,o.kj].filter(Boolean))for(let b=0;b<8;b++){const x={...o,kcal:Math.round(q)};if(['fat','carb','prot'].some((k,i)=>b>>i&1&&(x[k]<10||!Number.isInteger(x[k]))))continue;['fat','carb','prot'].forEach((k,i)=>{if(b>>i&1)x[k]=+(x[k]/10).toFixed(2)});const d=off(x,q)+.06*[0,1,2].filter(i=>b>>i&1).length;if(d<best.d)best={d,x}}Object.assign(o,best.x);sure=off(o,o.kcal)<.15||Math.abs(en(o)-o.kcal)<6}
+ delete o.kj;for(const[a,b]of[['sat','fat'],['sugar','carb']])if(o[a]>o[b]+.05&&o[a]/10<=o[b])o[a]=+(o[a]/10).toFixed(2);
+ return{v:o,sure,per100:h>=0}}
+// On a curved tin the figures can sit a line above or below their names. Then the n-th figure in the 100 g column goes with the n-th name.
+function readPieces(l){const a=readLabel(inLines(l));if(a.sure)return a;const key=t=>{t=t.toLowerCase();for(const[k,re]of LROWS)if(re.test(t.replace(/of\s*which/,'of which ')))return k},m=l.filter(b=>b[2]>b[3]*3).map(b=>b[4]).sort((x,y)=>x-y),sl=m.length?m[m.length>>1]:0,y=b=>b[1]+b[3]/2-sl*(b[0]+b[2]/2),top=l.find(b=>/100\s*(g|9|ml)/i.test(b[5]))||null;
+ const names=l.filter(b=>/^[^\d]{3,}$/.test(b[5])&&key(b[5])&&!['end','mono'].includes(key(b[5]))).sort((p,q)=>y(p)-y(q)),vals=l.filter(b=>/^[<~]?\s*\d[\d.,]*\s*(g|9)?$|k[jcil]|^(nil|trace)/i.test(b[5])&&!/%/.test(b[5])).sort((p,q)=>p[0]-q[0]),cols=[];
+ for(const b of vals){const c=cols.find(c=>Math.abs(c[0][0]+c[0][2]/2-b[0]-b[2]/2)<Math.max(c[0][2],b[2])*.7);c?c.push(b):cols.push([b])}
+ let best=a;for(const c of cols.filter(c=>c.length>=5).sort((p,q)=>top?Math.abs(p[0][0]-top[0])-Math.abs(q[0][0]-top[0]):p[0][0]-q[0][0])){const v=c.sort((p,q)=>y(p)-y(q)),e=names.filter(n=>key(n[5])==='kcal').length,kc=v.filter(b=>/k/i.test(b[5])).length,N=names.filter((n,i)=>key(n[5])!=='kcal'||i===0),V=[v.slice(0,Math.max(1,kc)).map(b=>b[5]).join(' '),...v.slice(Math.max(1,kc)).map(b=>b[5])];if(!e||N.length<4||V.length<N.length)continue;
+  const g=readLabel('per 100g\n'+N.map((n,i)=>n[5]+'  '+V[i]).join('\n'));if(g.sure&&!best.sure)best={...g,per100:a.per100}}
+ return best}
+if(typeof module!=='undefined')module.exports={readLabel,inLines,readPieces,DAY,NUT,level,cleanLabel,offLabel,share,amount,pct,versus,drinks,productRow,readList,packs,fromOf,sellsBooze,money,foodsOf,stocks,findItems,has,ITEMS,brandOf,kindOf,metres,trip,openAt,sells,priceAt,basket,score,split,ORDER,MODES};

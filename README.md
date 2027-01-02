@@ -9,6 +9,7 @@ Find groceries near you: the closest shops, what your list would cost at each, w
 - **Use camera**, on My list: inside Claude, photograph a handwritten list or the groceries themselves and Claude works out each one. On the website, photograph the groceries: the app names what it is sure of, and you tap anything else in the photo to name it. Or scan a barcode (looked up in Open Food Facts) or type its number. You check everything before it is added.
 - **At home**, on My list: photograph your fridge and cupboards, scan barcodes (on the website), paste or type what you have. Mark things low or gone, tick what to buy, and it goes on your list with the shops that sell it. Finishing a shop puts what you bought back at home, and Browse offers it again under Buy again.
 - **Nutrition**: tap Nutrition on a grocery, or scan it, to see what is in a serving next to the daily amounts for a man and a woman.
+- **Labels in the shop**: photograph a nutrition table and see what it gives of a man's and a woman's day, protein first, next to the same food in up to ten other shops. Switch to fibre, sugars, salt, saturates or energy. You check the figures before they are used.
 - **Theme**: Auto, Light or Dark, at the foot of every tab. Remembered on that device.
 - **Local and world shops** covers Chinese, South Asian, Turkish, Polish, African and Caribbean, Latin American and other grocers, corner shops and off licences. Where a shop's food comes from is read from its name and map labels.
 - **What a shop sells** goes by its kind, its name and its map labels. A halal butcher shows no pork, a Caribbean greengrocer shows yam and plantain. "Usually" means nearly every shop like it does, "may have it" means some do.
@@ -45,7 +46,15 @@ The website has no Claude, so a small image model runs in the browser and photos
 
 `lib/sight.json` says what each grocery looks like. Run `tools/sight.py` again after adding groceries to `items.js`, or the reader will not know them.
 
-How good it is: on 200 shop photos of single fruit, vegetables and cartons ([Grocery Store Dataset](https://github.com/marcusklasson/GroceryStoreDataset)) the first guess was right for 3 in 4, and the right name was in the first three for 9 in 10. On 22 items tapped in real fridge photos it was 16, and all 22 in the first three. Looking over a full fridge by itself it only finds the obvious things, so tap the rest. It cannot read writing. Claude does better at all of this.
+How good it is: on 200 shop photos of single fruit, vegetables and cartons ([Grocery Store Dataset](https://github.com/marcusklasson/GroceryStoreDataset)) the first guess was right for 3 in 4, and the right name was in the first three for 9 in 10. On 22 items tapped in real fridge photos it was 16, and all 22 in the first three. Looking over a full fridge by itself, on 12 fridges that were not used to tune it, it named 17 of 65 things we could see, with 11 names that were wrong or not on our list. Weaker matches are offered as questions, and a tap names the rest. It cannot read writing. Claude does better at all of this.
+
+A photo of a fridge is looked at in six or so big overlapping squares. `lib/sight-head.onnx`, cut out of the same model by `tools/sight-head.py`, then names 77 places in each. A phone with WebGPU uses its graphics chip, after checking that it gives the right answer, and others use the processor.
+
+## Label reader on the website
+
+`lib/label-find.onnx` and `lib/label-read.onnx` are the PP-OCRv3 models from [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), Apache 2.0, in the ONNX copies shipped with [RapidOCR](https://github.com/RapidAI/RapidOCR). `readPieces` in `logic.js` turns the words into figures. On 81 real labels from the [Open Food Facts label photos](https://huggingface.co/datasets/openfoodfacts/nutrition-table-detection) the energy added up on 47, which the app says, and the others ask you to check. Of 28 that added up and matched the recorded energy, protein was the same on 25.
+
+`similar.json` holds label figures for about 2,600 products from ten chains, from [Open Food Facts](https://world.openfoodfacts.org), ODbL, December 2026. Shoppers type these in, so some are old or wrong. To rebuild it, run `tools/similar-rows.py`, then `node tools/similar.js uk.json`.
 
 ## Barcode reader
 
