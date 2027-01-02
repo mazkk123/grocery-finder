@@ -299,7 +299,7 @@ for(const i of['ladd','iq'])$(i).addEventListener('paste',e=>{const t=e.clipboar
 const touch=()=>{save();draw()},flip=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a,summary');if(!b)return;const d=b.dataset;
  if(b.tagName==='SUMMARY'){const p=b.parentElement;const k=p.dataset.id||p.dataset.d;if(k){e.preventDefault();open.has(k)?open.delete(k):open.add(k);const y=b.getBoundingClientRect().top;draw();const n=[...document.querySelectorAll('#g-list details')].find(x=>(x.dataset.id||x.dataset.d)===k);if(n){scrollBy(0,n.getBoundingClientRect().top-y);n.firstElementChild.focus({preventScroll:true})}}return}
- if(b.tagName==='A'&&!inClaude&&/^https:/.test(b.href)){b.target='_blank';b.rel='noopener'}
+ if(b.tagName==='A'&&!inClaude&&/^https:/.test(b.getAttribute('href'))){b.target='_blank';b.rel='noopener'}
  if(b.id==='chg'){up=!up;drawHead()}else if(d.mode){S.mode=d.mode;Z=d.mode==='walk'?14:13;C=null;touch();liveShops()}else if(d.chain){F.chain=[d.chain];store.set('filters',F);shown=20;draw();scrollTo(0,0)}else if(b.id==='vmap'){view=view==='map'?'list':'map';draw()}else if('home'in d||b.closest('nav')&&b.hash==='#items'){if(location.hash==='#items'||!location.hash){e.preventDefault();goHome();draw();scrollTo(0,0)}}else if(d.way){lshop=d.way;draw()}
  else if('look'in d){store.set('look',d.look);setLook(d.look)}else if('hush'in d)say('');else if('refresh'in d)inClaude?askShops(place.n):liveShops(true);
  else if(b.id==='gps')gps();else if(b.id==='fopen'){drawFilters();$('fs').showModal()}else if('close'in d)b.closest('dialog').close();
